@@ -33,6 +33,7 @@ Thumbs.db
 /tensorboard/
 /logs/
 /outputs/
+/.chart-data-*/
 /data/
 !src/data/
 trajectory/

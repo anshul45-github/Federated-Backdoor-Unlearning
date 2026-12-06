@@ -7,6 +7,7 @@
 | Smoke test | [Smoke config](../configs/v2_smoke.yaml) | [Smoke outputs](smoke/) |
 | 4x4 checkerboard IID and non-IID | [IID](../configs/v3_checkerboard4_iid.yaml), [non-IID](../configs/v3_checkerboard4_noniid.yaml) | [Timestamped runs](checkerboard/). The IID rerun and non-IID run have local trajectories. |
 | Extreme label skew | [Stress config](../configs/v4_checkerboard4_extreme_noniid.yaml) | [Timestamped runs](label_skew/). The completed seed-42 run has a local attack trajectory. |
+| CBSH and matched random five-client healing | [Reproduction commands](../scripts/README.md#matched-five-client-healing) | [CBSH IID](cbsh_gpu/20261116_193407/iid/), [CBSH non-IID](cbsh_gpu/20261116_193407/noniid/), [random IID](cbsh_random_gpu/seed42/iid/), [random non-IID](cbsh_random_gpu/seed42/noniid/), [detailed appendix](../docs/PROJECT_EXPERIMENT_APPENDIX.md) |
 
 The [runtime ledger](runtime_ledger.csv) covers multiple phases. Recorded output files retain their original metadata, which can include paths from the original checkout. The [historical checksum manifest](../manifests/historical/sha256_manifest.txt) also retains its original paths.
 

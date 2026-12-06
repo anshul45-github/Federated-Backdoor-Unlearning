@@ -1,6 +1,18 @@
 # ISP Project: Client-Level Backdoor Unlearning in Federated Learning
 
-This project studies how to suppress a backdoor introduced by Client 0 while preserving clean accuracy in federated learning. The reported 50-round experiments use CIFAR-10, SmallCNN, sample-weighted FedAvg, 10 clients, and seed 42. The main non-IID partition uses Dirichlet α = 0.5. Clean accuracy (CA) uses 10,000 test images, and attack success rate (ASR) is the fraction of 9,000 triggered non-target test images predicted as the target class. Tables report percentages unless otherwise stated.
+## Research question
+
+Can we remove the influence of a backdooring client from a federated model while preserving its accuracy on clean data?
+
+[Research report (PDF)](output/pdf/Federated_Backdoor_Unlearning_Report.pdf) · [Slides (Canva)](https://www.canva.com/design/DAHbRYBdlvI/nWoM4Gz2akOmQlVf1GK4AA/edit)
+
+## Headline TCUG result
+
+Training-free Temporal Clean Update Grafting (TCUG-2), followed by three clean FedAvg rounds, reached **75.57% clean accuracy with 0.16% attack success in IID** and **70.70% clean accuracy with 0.24% attack success in non-IID**. Both endpoints had higher clean accuracy and lower attack success than the saved two-calibration-epoch FedEraser baseline in the seed-42 checkerboard experiments. [IID results](results/tcug_followup_gpu/20261115_144254/iid/comparison.csv) · [Non-IID results](results/tcug_followup_gpu/20261115_144254/noniid/comparison.csv)
+
+## Experiment setup
+
+The reported 50-round experiments use CIFAR-10, SmallCNN, sample-weighted FedAvg, 10 clients, and seed 42. Client 0 introduces the backdoor. The main non-IID partition uses Dirichlet α = 0.5. Clean accuracy (CA) uses 10,000 test images, and attack success rate (ASR) is the fraction of 9,000 triggered non-target test images predicted as the target class. Tables report percentages unless otherwise stated.
 
 ## 1. Original study — 3×3 white-patch attack
 
@@ -166,15 +178,16 @@ Both settings ran clean FedAvg with C1–C9 in rounds 51–53. At λ = 1, round-
 
 ### Selective healing after λ = 0
 
-Each follow-up starts from the parameter-only subtraction checkpoint and runs clean FedAvg for rounds 51–53. Regular healing uses all nine retained clients and their original training partitions. CBSH holds out 100 images per class from the retained training partitions, then selects five clients each round using the current model's per-class validation recall. Its score for each client is the sum of its healing class counts weighted by the corresponding recall deficits.
+Each follow-up starts from the parameter-only subtraction checkpoint and runs clean FedAvg for rounds 51–53. Regular healing uses all nine retained clients and their original training partitions. Class-balanced selective healing (CBSH) and the matched random control use the same holdout of 100 training images per class (validation seed 2026), the same remaining training partitions, and sample-weighted FedAvg over five clients per round. CBSH ranks clients by their class counts weighted by the current model's validation recall deficits. The control draws five clients uniformly without replacement each round using selection seed 42.
 
 | Endpoint | IID CA | IID ASR | Non-IID CA | Non-IID ASR |
 |---|---:|---:|---:|---:|
 | λ = 0 starting checkpoint, GPU evaluation | 65.20 | 0.00 | 27.54 | 0.00 |
 | Regular healing, all nine clients | 75.33 | 0.16 | 67.20 | 0.46 |
 | CBSH, five selected clients | 74.41 | 0.27 | 63.88 | 0.22 |
+| Matched random healing, five clients (seed 42) | 75.21 | 0.20 | 64.94 | 0.37 |
 
-CBSH finished **0.92 percentage points below** regular healing in IID clean accuracy and **3.32 points below** in non-IID. Its ASR was **0.11 points higher** in IID and **0.23 points lower** in non-IID, using unrounded values.
+In this seed-42 comparison, random selection finished **0.80 percentage points higher** in IID clean accuracy and **1.06 points higher** in non-IID than CBSH. Its ASR was **0.07 points lower** in IID and **0.14 points higher** in non-IID, using unrounded values.
 
 | Round | CBSH IID clients | CBSH non-IID clients |
 |---:|---|---|
@@ -183,6 +196,8 @@ CBSH finished **0.92 percentage points below** regular healing in IID clean accu
 | 53 | C5, C7, C4, C6, C3 | C1, C9, C6, C5, C4 |
 
 [Regular IID](results/direction_preserving_lambda0_followup_gpu/20261116_184856/iid/comparison.csv) · [Regular non-IID](results/direction_preserving_lambda0_followup_gpu/20261116_184856/noniid/comparison.csv) · [CBSH IID metrics](results/cbsh_gpu/20261116_193407/iid/comparison.csv) · [CBSH non-IID metrics](results/cbsh_gpu/20261116_193407/noniid/comparison.csv) · [IID selection](results/cbsh_gpu/20261116_193407/iid/selection_history.json) · [Non-IID selection](results/cbsh_gpu/20261116_193407/noniid/selection_history.json)
+
+[Random IID metrics and selection history](results/cbsh_random_gpu/seed42/iid/) · [Random non-IID metrics and selection history](results/cbsh_random_gpu/seed42/noniid/) · [Reproduction commands](scripts/README.md#matched-five-client-healing) · [Experiment review](docs/PROJECT_EXPERIMENT_REVIEW.md) · [Detailed appendix](docs/PROJECT_EXPERIMENT_APPENDIX.md)
 
 ### Round-25 intervention experiment
 
@@ -202,8 +217,12 @@ All endpoints use seed 42 and GPU evaluation. An SSH reset interrupted the first
 
 Create and activate a Python environment, then install dependencies with `python -m pip install -r requirements.txt`. For GPU runs, install the PyTorch and Torchvision builds compatible with the host's NVIDIA driver and check `torch.cuda.is_available()` before launching. The reported GPU logs record PyTorch `2.8.0+cu128`. Run the active tests with `python -m pytest`. Tests in `tests/historical/` require historical artifacts.
 
-Git tracks the result summaries, configurations, and code. Model checkpoints, client partitions, and trajectories are local artifacts. A fresh clone needs those files to reproduce checkpoint-based results. A full 50-round trajectory includes 500 client deltas and 50 round checkpoints per partition. For TCUG use the saved G29 and partition files, the matching attacked and FedEraser endpoints and metadata, and the C0 deltas for the chosen donor window.
+Git tracks the experiment code, configurations, and result summaries. Model checkpoints (`*.pt`) are excluded by `.gitignore`; this repository contains no tracked `.pt` files. The reported metrics can be inspected in the committed CSVs. Rerunning checkpoint-based evaluations requires obtaining or regenerating the corresponding checkpoints and trajectories.
+
+[TCUG-2 IID CSV](results/tcug_followup_gpu/20261115_144254/iid/comparison.csv) · [TCUG-2 non-IID CSV](results/tcug_followup_gpu/20261115_144254/noniid/comparison.csv) · [Artifact and reproducibility guide](docs/guides/REPRODUCIBILITY_AND_ARTIFACTS.md)
+
+A full 50-round trajectory includes 500 client deltas and 50 round checkpoints per partition. For TCUG use the saved G29 and partition files, the matching attacked and FedEraser endpoints and metadata, and the C0 deltas for the chosen donor window.
 
 From the repository root, see `python -m scripts.run_checkerboard_rollback --help` for the TCUG command. It accepts `--variant tcug-0`, `--variant tcug-1`, or `--variant tcug-2`, plus `--graft_window` and `--graft_max_norm`. Each completed run writes `comparison.csv`, `evaluation.json`, `run_config.json`, round metrics, and endpoint weights. TCUG-2 also writes `graft_history.json`.
 
-[Run index](results/README.md) · [Experiment commands](scripts/README.md) · [Artifact and reproducibility guide](docs/guides/REPRODUCIBILITY_AND_ARTIFACTS.md) · [Project walkthrough](docs/PROJECT_WALKTHROUGH.md) · [Historical research](docs/historical/) · [Presentation assets](presentation/README.md)
+[Run index](results/README.md) · [Experiment commands](scripts/README.md) · [Project walkthrough](docs/PROJECT_WALKTHROUGH.md) · [Historical research](docs/historical/) · [Presentation assets](presentation/README.md)
