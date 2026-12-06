@@ -1,8 +1,22 @@
-> This walkthrough records an earlier checkout. For the reorganised copy and its local datasets and trajectories, see [the run index](../results/README.md).
-
 # Complete project walkthrough
 
-Prepared from this checkout on 23 October 2026. This is an explanation of the existing work, not a record of newly executed training. Existing source code and experimental artifacts were left unchanged.
+## TCUG and CBSH experiments
+
+Temporal Clean Update Grafting (TCUG) uses clean updates from Client 0 to repair the checkerboard model. The continuation runs start from a saved global checkpoint and train Clients 1–9. TCUG-0 uses retained clients only, TCUG-1 adds a static clean graft, and TCUG-2 selects the top three clean donors by cosine similarity each round. Training-free TCUG-2 edits the attacked endpoint using saved updates. The headline follow-up adds three clean FedAvg rounds with all nine retained clients.
+
+Class-balanced selective healing (CBSH) starts from the λ = 0 direction-preserving TCUG checkpoint. It holds out 100 training images per class from the retained partitions, then uses per-class validation recall and each client's remaining class counts to select five clients per round. The matched random control shares the checkpoint, holdout, and five-client budget.
+
+| Method | Entry point | Saved results |
+|---|---|---|
+| TCUG-0, TCUG-1, TCUG-2 continuation | [`run_checkerboard_rollback.py`](../scripts/run_checkerboard_rollback.py) with `--variant tcug-0`, `--variant tcug-1`, or `--variant tcug-2` | [GPU runs](../results/tcug_gpu/) · [Round-25 batch](../results/tcug_round25/20261119/) |
+| Training-free TCUG-2 | [`run_training_free_tcug.py`](../scripts/run_training_free_tcug.py) | [Direct edits](../results/training_free_tcug_2/) |
+| Training-free TCUG-2 followed by three clean rounds | [`run_training_free_tcug_followup.py`](../scripts/run_training_free_tcug_followup.py) | [IID and non-IID comparisons](../results/tcug_followup_gpu/20261115_144254/) |
+| Direction-preserving TCUG | [`run_direction_preserving_tcug.py`](../scripts/run_direction_preserving_tcug.py) | [λ sweep](../results/direction_preserving_tcug/) |
+| CBSH and matched random control | [`run_training_free_tcug_followup.py`](../scripts/run_training_free_tcug_followup.py) with `--repair_lambda 0 --cbsh`. Add `--random_client_seed 42` for the control. | [CBSH runs](../results/cbsh_gpu/20261116_193407/) · [Random control runs](../results/cbsh_random_gpu/seed42/) |
+
+The saved comparisons include endpoint metrics and run configurations. The CBSH and matched random runs also record per-round metrics and client-selection histories. [Runner guide](../scripts/README.md) · [Results index](../results/README.md) · [Experiment review](PROJECT_EXPERIMENT_REVIEW.md)
+
+The baseline walkthrough below describes the checkout as of 23 October 2026.
 
 ## 1. What this project studies
 

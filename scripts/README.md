@@ -2,12 +2,17 @@
 
 Run commands from the project root with the project dependencies installed and the project root on Python's import path. For PowerShell, set `$env:PYTHONPATH = '.'`. For Bash, use `PYTHONPATH=. python …`. The two baseline Bash launchers expect `.venv/bin/python`.
 
-| Task | Entry point | Inputs and outputs |
+| Method or task | Entry point | Inputs and outputs |
 |---|---|---|
 | Federated training | `python scripts/run_experiment_v2.py --help` | Takes an experiment config and output directory. Saves checkpoints, metrics and optional trajectories. |
 | Checkerboard unlearning | [Commands](../docs/checkerboard/CHECKERBOARD_UNLEARNING.md) | Takes a saved checkerboard run and method. Saves evaluation and model artifacts. |
 | Component patching | [Commands](../docs/checkerboard/COMPONENT_PATCHING.md) | Uses a saved run and donor checkpoints. Saves rankings, metrics and reports. |
-| CBSH and random five-client healing | [Matched commands](#matched-five-client-healing) | Uses the original client partitions and the direction-preserving λ = 0 checkpoint. Saves evaluations, round metrics, run configuration, and client selection history. |
+| TCUG-0, TCUG-1, TCUG-2 continuation | [`run_checkerboard_rollback.py`](run_checkerboard_rollback.py) with `--variant tcug-0`, `--variant tcug-1`, or `--variant tcug-2` | Continues clean FedAvg from a saved global checkpoint. TCUG-1 uses a static mean of clean donor updates. TCUG-2 selects three donors by cosine similarity and records selections in `graft_history.json`. |
+| Training-free TCUG-2 | [`run_training_free_tcug.py`](run_training_free_tcug.py) | Edits the attacked endpoint using saved client deltas and clean donors. Writes `results.csv`, evaluation and run configuration. |
+| Direction-preserving TCUG | [`run_direction_preserving_tcug.py`](run_direction_preserving_tcug.py) | Sweeps λ over parameter-only repairs. The λ = 0 checkpoint is the starting point for CBSH. |
+| Three clean rounds after TCUG | [`run_training_free_tcug_followup.py`](run_training_free_tcug_followup.py) | Uses a repaired checkpoint and the original retained client partitions for rounds 51–53. Omitting `--cbsh` uses all nine retained clients. |
+| CBSH | [`run_training_free_tcug_followup.py`](run_training_free_tcug_followup.py) with `--repair_lambda 0 --cbsh` | Uses the original client partitions and holds out validation examples before selecting five clients per round. Saves evaluations, round metrics and `selection_history.json`. [Matched commands](#matched-five-client-healing) |
+| Matched random five-client control | Same follow-up runner with `--repair_lambda 0 --cbsh --random_client_seed 42` | Reuses the CBSH validation split and client budget. [Matched commands](#matched-five-client-healing) |
 | Label-skew comparison | `python scripts/run_label_skew_stress.py --plan` | Prints the commands. A full run saves outputs under `results/label_skew/`. |
 | Phase 1 baselines and Phase 2 unlearning | [Baseline scripts](baseline/) and [developer guide](../docs/guides/developer_guide.md) | Uses configs, local CIFAR data, and, for some methods, saved trajectories and exact partitions. Writes to the Phase 1 or Phase 2 results directories. |
 | Evaluate saved models | [Evaluation scripts](evaluation/) | Uses saved checkpoints and local CIFAR data. Writes metric JSON to saved run folders. `eval_iid_clean.py` loads the IID clean checkpoint. |
