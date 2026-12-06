@@ -4,8 +4,8 @@ The GitHub repository is created and the documentation/result snapshot is availa
 
 ## 1. Fetch the handoff branch
 
-    git clone https://github.com/mankiratsaini2005/ISP-Client-Level-Backdoor-Unlearning.git
-    cd ISP-Client-Level-Backdoor-Unlearning
+    git clone https://github.com/anshul45-github/Federated-Backdoor-Unlearning.git
+    cd Federated-Backdoor-Unlearning
     git checkout docs/team-handoff
 
 ## 2. Import the canonical experiment source
