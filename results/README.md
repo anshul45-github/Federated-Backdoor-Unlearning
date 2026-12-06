@@ -13,7 +13,7 @@
 | Direction-preserving TCUG | [`run_direction_preserving_tcug.py`](../scripts/run_direction_preserving_tcug.py) | [IID sweep](direction_preserving_tcug/iid/comparison.csv), [non-IID sweep](direction_preserving_tcug/noniid/comparison.csv) |
 | CBSH and matched random five-client healing | [`run_training_free_tcug_followup.py --cbsh`](../scripts/run_training_free_tcug_followup.py), [matched commands](../scripts/README.md#matched-five-client-healing) | [CBSH IID](cbsh_gpu/20261116_193407/iid/), [CBSH non-IID](cbsh_gpu/20261116_193407/noniid/), [random IID](cbsh_random_gpu/seed42/iid/), [random non-IID](cbsh_random_gpu/seed42/noniid/), [detailed appendix](../docs/PROJECT_EXPERIMENT_APPENDIX.md) |
 
-The [runtime ledger](runtime_ledger.csv) covers multiple phases. Recorded output files retain their original metadata, which can include paths from the original checkout. The [historical checksum manifest](../manifests/historical/sha256_manifest.txt) also retains its original paths.
+The [runtime ledger](runtime_ledger.csv) covers multiple phases. Recorded output files retain their original metadata, which can include paths from the original checkout. The [historical checksum manifest](../archive/manifests/historical/sha256_manifest.txt) also retains its original paths.
 
 ## Original baseline snapshot notes
 

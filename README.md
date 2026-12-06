@@ -347,4 +347,4 @@ A full 50-round trajectory includes 500 client deltas and 50 round checkpoints p
 
 From the repository root, see `python -m scripts.run_checkerboard_rollback --help` for the TCUG command. It accepts `--variant tcug-0`, `--variant tcug-1`, or `--variant tcug-2`, plus `--graft_window` and `--graft_max_norm`. Each completed run writes `comparison.csv`, `evaluation.json`, `run_config.json`, round metrics, and endpoint weights. TCUG-2 also writes `graft_history.json`. The CBSH and random-control commands are in [scripts/README.md](scripts/README.md#matched-five-client-healing).
 
-[Artifact and reproducibility guide](docs/guides/REPRODUCIBILITY_AND_ARTIFACTS.md) · [Run index](results/README.md) · [Experiment commands](scripts/README.md) · [Project walkthrough](docs/PROJECT_WALKTHROUGH.md) · [Historical research](docs/historical/) · [Presentation assets](presentation/README.md)
+[Artifact and reproducibility guide](docs/guides/REPRODUCIBILITY_AND_ARTIFACTS.md) · [Run index](results/README.md) · [Experiment commands](scripts/README.md) · [Project walkthrough](docs/PROJECT_WALKTHROUGH.md) · [Historical research](archive/docs/)

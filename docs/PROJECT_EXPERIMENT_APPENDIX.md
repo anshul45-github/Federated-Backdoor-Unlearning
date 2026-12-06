@@ -8,7 +8,7 @@ Companion to the [project experiment review](PROJECT_EXPERIMENT_REVIEW.md). CA, 
 
 ### Stage 7A superseded evaluations
 
-The original 7A values are reproduced for traceability. The 7B audit found ineffective client exclusion, proxy overlap, test-driven checkpoint selection, and a BatchNorm geometry error. The corrected 7B repair values and final Stage 7C factorial appear in the main review. [7A source](historical/7a/stage_7a_final_report.md) · [7B corrections](historical/7b/stage_7b_corrected_report.md)
+The original 7A values are reproduced for traceability. The 7B audit found ineffective client exclusion, proxy overlap, test-driven checkpoint selection, and a BatchNorm geometry error. The corrected 7B repair values and final Stage 7C factorial appear in the main review. [7A source](../archive/docs/7a/stage_7a_final_report.md) · [7B corrections](../archive/docs/7b/stage_7b_corrected_report.md)
 
 | Regime | Method | CA | ASR | Original CF agreement | Original CF gap |
 | --- | --- | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ The original 7A values are reproduced for traceability. The 7B audit found ineff
 | C4 | Subtraction+KD | 18.67% | 0.29% | 26.90% | 73.10% |
 | C4 | FedEraser | 74.82% | 2.28% | 67.10% | 32.90% |
 
-Archived prototype scope, run identifiers, and evaluations are indexed by the [historical benchmark](baseline/canonical_benchmark.md), [Stage 6C](historical/6c/stage_6c_analysis.md), [Stage 6D Phase A](historical/6d/stage_6d_phase_a_report.md), [nine Phase B runs](historical/6d/stage_6d_phase_b_report.md), [Stage 7B](historical/7b/stage_7b_corrected_report.md), and [final Stage 7C audit](historical/7c/stage7c_final_factorial_robustness_audit.md). The historical storage audit [lists interrupted, invalidated and archived trajectories](historical/storage/storage_archive_verification.md).
+Archived prototype scope, run identifiers, and evaluations are indexed by the [historical benchmark](baseline/canonical_benchmark.md), [Stage 6C](../archive/docs/6c/stage_6c_analysis.md), [Stage 6D Phase A](../archive/docs/6d/stage_6d_phase_a_report.md), [nine Phase B runs](../archive/docs/6d/stage_6d_phase_b_report.md), [Stage 7B](../archive/docs/7b/stage_7b_corrected_report.md), and [final Stage 7C audit](../archive/docs/7c/stage7c_final_factorial_robustness_audit.md). The historical storage audit [lists interrupted, invalidated and archived trajectories](../archive/docs/storage/storage_archive_verification.md).
 
 ### All ten saved 50-round FedEraser endpoints
 

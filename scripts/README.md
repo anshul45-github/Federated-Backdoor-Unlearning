@@ -21,7 +21,7 @@ Run commands from the project root with the project dependencies installed and t
 | Local CIFAR-100 loader check | `python scripts/data/check_cifar100.py` | Reads the locally extracted CIFAR-100 dataset. |
 | Data and proxy utilities | [Data scripts](data/) | `rewrite_cifar100_train_pickle.py` rewrites the local training pickle in place. `make_meta.py` writes dataset metadata. The proxy utilities can write proxy indices and figures. |
 
-The [run index](../results/README.md) records saved outputs and local trajectory locations. The archive includes the earlier Stage 5–7 scripts, [Phase 2 FedEraser variants](_archive/phase2_federaser/) and [Phase 2 audits and repairs](_archive/phase2_audits/). Some historical commands depend on old inputs or write to saved outputs. The archived `final_cleanup.py` also contains its original malformed checksum output path.
+The [run index](../results/README.md) records saved outputs and local trajectory locations. The archive includes the earlier Stage 5–7 scripts, [Phase 2 FedEraser variants](../archive/scripts/phase2_federaser/) and [Phase 2 audits and repairs](../archive/scripts/phase2_audits/). Some historical commands depend on old inputs or write to saved outputs. The archived `final_cleanup.py` also contains its original malformed checksum output path.
 
 ## Matched five-client healing
 

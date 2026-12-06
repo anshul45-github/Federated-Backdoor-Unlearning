@@ -209,13 +209,13 @@ Corrections include rerunning canonical D1 with poison ratio 0.1 instead of the 
 
 ```text
 project/
+  archive/
+    docs/                  Historical experiment reports and audits
+    scripts/               Historical staged experiment implementations
+    manifests/             Import provenance and checksum inventory
   configs/                 Current v2 experiment inputs
     _archive/              Older centralized, FL, attack, and staged settings
   docs/                    Protocols, explanations, research reports, audits
-  manifests/               Import provenance and inventory notes
-  presentation/
-    current/               Current 27-slide Phase 1/2 presentation draft
-    historical/            Three older proposal/progress decks
   results/                 Phase 1 checkpoints, tables, figures, smoke outputs
     iid_clean/
     iid_attack/
@@ -236,7 +236,6 @@ project/
     audit_stage1/
     federaser/             Original, intermediate, and corrected runs
   scripts/                 Training, evaluation, plotting, and audit entrypoints
-    _archive/              Historical staged experiment implementation
   src/
     data/                  Dataset loading, partitioning, trigger wrappers
     models/                SmallCNN
@@ -341,7 +340,7 @@ Each group names an exact parent directory. Each original file appears once. Def
 | `pytest.ini` | Active test discovery/import settings; isolates historical/archive tests. |
 | `README.md` | Document: ISP Project: Client-Level Backdoor Unlearning in Federated Learning; 1. Quick Start & Setup; Clone the repository (default branch: main); Create virtual environment and install dependencies. |
 | `requirements.txt` | Unpinned dependency list: Torch, Torchvision, NumPy, Pandas, Matplotlib, PyYAML, tqdm, pytest. |
-| `manifests/historical/manifests\historical\sha256_manifest.txt` | Historical 51-entry SHA-256 manifest; current mismatches and omitted paths explained above. |
+| [`archive/manifests/historical/sha256_manifest.txt`](../archive/manifests/historical/sha256_manifest.txt) | Historical 51-entry SHA-256 manifest with its original paths. |
 | `scripts/data/check_cifar100.py` | CIFAR-100 local dataset loading probe with integrity bypass; not an FL smoke test. |
 
 ### configs
@@ -817,7 +816,7 @@ Each group names an exact parent directory. Each original file appears once. Def
 | `verify_agreements.py` | Independently count selected IID reference agreement and target predictions. |
 | `verify_partitions.py` | Compare regenerated IID/Non-IID sample indices with saved partition objects. |
 
-### scripts/_archive
+### archive/scripts
 
 | File | Explanation |
 |---|---|
