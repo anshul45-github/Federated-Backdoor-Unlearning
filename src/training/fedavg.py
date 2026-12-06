@@ -16,7 +16,7 @@ def compute_model_delta(global_state: Dict[str, torch.Tensor], local_state: Dict
 def aggregate_fedavg(global_state: Dict[str, torch.Tensor], 
                      client_deltas: List[Dict[str, torch.Tensor]], 
                      sample_counts: List[int]) -> Dict[str, torch.Tensor]:
-    """
+    r"""
     Performs standard weighted FedAvg aggregation using model deltas.
     
     w_{t+1} = w_t + \sum_k \frac{n_k}{N} \Delta_k
