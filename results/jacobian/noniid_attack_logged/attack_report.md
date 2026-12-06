@@ -1,7 +1,7 @@
 # Federated attack experiment
 
 Experiment: `noniid_attack_logged`
-Config: `configs/v2_noniid.yaml`. Output: `/home/teaching/isp/results/jacobian/noniid_attack_logged`.
+Config: `configs/v2_noniid.yaml`. Output: `results/jacobian/noniid_attack_logged`.
 
 | Final endpoint metric | Value |
 |---|---:|

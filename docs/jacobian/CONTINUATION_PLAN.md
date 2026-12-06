@@ -1,6 +1,6 @@
 # JVP-Cal continuation plan
 
-Status checked 2026-11-16 in /home/teaching/isp on my-linux.
+Status checked 2026-11-16 in the experiment checkout.
 
 ## Existing progress
 - The existing checkout has the requested origin and branch jacobian-cal; no new commits for this work are present. docs/jacobian/ and results/jacobian/ are untracked and must be preserved.

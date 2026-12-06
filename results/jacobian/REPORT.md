@@ -43,7 +43,7 @@ An earlier runner mistakenly used the historical client update as the Taylor dis
 
 ## Reproduction
 
-Run from /home/teaching/isp with PYTHONPATH set to the repository root. The trajectory files must already exist. Use nohup setsid env PYTHONUNBUFFERED=1 bash scripts/proposed/run_all.sh > logs/corrected_pipeline.log 2>&1 < /dev/null &. Existing progress checkpoints and stage markers control resumption. For anchors use scripts/proposed/run_followup.sh. For the sampled oracle use scripts/proposed/oracle_diagnostic.py with --replay results/jacobian/corrected_iid_ggn_s123 and an unused --out path. Tests: /home/teaching/miniconda3/bin/python -m pytest -q tests/test_jvp_cal.py. Long jobs should be detached and logged.
+Run from the repository root with PYTHONPATH set to that directory. The trajectory files must already exist. Use nohup setsid env PYTHONUNBUFFERED=1 bash scripts/proposed/run_all.sh > logs/corrected_pipeline.log 2>&1 < /dev/null &. Existing progress checkpoints and stage markers control resumption. For anchors use scripts/proposed/run_followup.sh. For the sampled oracle use scripts/proposed/oracle_diagnostic.py with --replay results/jacobian/corrected_iid_ggn_s123 and an unused --out path. Tests: python -m pytest -q tests/test_jvp_cal.py. Long jobs should be detached and logged.
 
 ## FLOP probe
 

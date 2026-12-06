@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd /home/teaching/isp
-export PYTHONPATH=/home/teaching/isp PYTHONUNBUFFERED=1
-PY=/home/teaching/miniconda3/bin/python
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.."
+export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}" PYTHONUNBUFFERED=1
+PY="${PYTHON:-python3}"
 mkdir -p results/jacobian logs
 for setting in iid noniid; do
   source="results/jacobian/${setting}_attack_logged"

@@ -1,7 +1,7 @@
 # Federated attack experiment
 
 Experiment: `iid_attack_logged`
-Config: `configs/v2_iid.yaml`. Output: `/home/teaching/isp/results/jacobian/iid_attack_logged`.
+Config: `configs/v2_iid.yaml`. Output: `results/jacobian/iid_attack_logged`.
 
 | Final endpoint metric | Value |
 |---|---:|

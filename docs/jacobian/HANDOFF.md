@@ -11,12 +11,12 @@ Remaining: validate baseline results, run corrected oracle and plots, implement 
 # JVP-Cal research handoff
 
 Last updated: 2026-11-16 (Asia/Calcutta)
-Remote workstation/repository: `/home/teaching/isp` on SSH alias `my-linux` (`teaching@172.18.40.113:2692`)
+Use the configured workstation and repository checkout for this branch.
 Branch: `jacobian-cal`
 Latest known commit: `f5443e2` (`Prototype matrix-free JVP-Cal experiment`); later files are uncommitted. Do not push yet; user will ask separately. Do not request or accept GitHub passwords/private keys in chat. If later asked to push, inspect whether remote GitHub CLI/SSH auth is already configured and use that without exposing credentials.
 
 ## User's goal and constraints
-The user asked to implement and honestly evaluate a Jacobian/Gauss-Newton replacement for FedEraser's client calibration, compare to existing repo results, finish remaining work, and later push/open a PR only when they ask. User explicitly says remote `/home/teaching/isp` is the workstation; do all coding, data, runs and outputs there. Keep progressing without repeatedly asking for confirmation. Long jobs (>~30 sec) must run detached with logs, PID, checkpoints/resume; poll briefly. No fabricated numbers. New outputs belong in `results/jacobian/`; do not overwrite existing baseline scripts/results. Work is on `jacobian-cal`; do not push until separately requested.
+The user asked to implement and honestly evaluate a Jacobian/Gauss-Newton replacement for FedEraser's client calibration, compare to existing repo results, finish remaining work, and later push/open a PR only when they ask. Keep code, data, runs and outputs in the designated experiment checkout. Keep progressing without repeatedly asking for confirmation. Long jobs (>~30 sec) must run detached with logs, PID, checkpoints/resume; poll briefly. No fabricated numbers. New outputs belong in `results/jacobian/`; do not overwrite existing baseline scripts/results. Work is on `jacobian-cal`; do not push until separately requested.
 
 Original requested work: audit optimizer/round/retention/FedEraser/BN/metrics/trajectory/model; regenerate IID then Non-IID 50-round attack trajectories; run same-trajectory baselines; implement JVP/GGN and exact-HVP Taylor estimator with order 1/2, curvature choices, expansion point, Bc 64/256/1024, optional global FedEraser norm scaling, anchors m=infinity/10/5/3 and warmup 0/2, BN buffer options; baselines stale, FedEraser Ecal 1/2, FedRecover-like L-BFGS, M_CF, M_sub; validations; oracle diagnostics; validation-only tuning; multi-seed metrics, FLOPs/wall time/storage; plots/report; master `scripts/proposed/run_all.sh`; regular commits; final report with L0/L1/L2 verdict. Exact original prompt is in the chat history.
 
@@ -74,8 +74,6 @@ Current verdict: negative. IID JVP gives much lower ASR but CA loss (fails L0, t
 9. Run final tests, inspect git diff, commit remaining changes locally on jacobian-cal. Do not push until user asks. User said they will ask to push later.
 
 ## Useful commands
-SSH command prefix from the Windows Codex environment:
-`ssh -F 'C:\Users\hp\.ssh\config' my-linux 'cd /home/teaching/isp && ...'`
-Interpreter `/home/teaching/miniconda3/bin/python`; export `PYTHONPATH=/home/teaching/isp`.
-Run tests: `/home/teaching/miniconda3/bin/python -m pytest -q tests/test_jvp_cal.py`.
+Activate the experiment Python environment and run commands from the repository root.
+Run tests: `python -m pytest -q tests/test_jvp_cal.py`.
 Check jobs: `pgrep -af 'run_jvp_cal|oracle_diagnostic|run_experiment_v2'`; logs in repo `logs/`; output JSON in `results/jacobian/`.
