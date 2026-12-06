@@ -72,7 +72,7 @@ The default L0 server construction took 8.89 s IID and 8.43 s non-IID, with no a
 
 ## Reproduce inside the authorized remote folder
 
-The remote project clone is `/DATA/teaching/new-approach/repo`. Dependencies and CIFAR-10 are also under `/DATA/teaching/new-approach`. From the clone, export `PYTHONPATH=/DATA/teaching/new-approach/deps:/DATA/teaching/new-approach/repo`. The orchestrated commands are:
+Activate the Python environment with the experiment dependencies, then run these commands from the repository root. The orchestrated commands are:
 
 ```bash
 bash scripts/onsetfree/pipeline_stage1_4.sh

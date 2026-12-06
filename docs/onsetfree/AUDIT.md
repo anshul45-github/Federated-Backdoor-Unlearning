@@ -20,7 +20,7 @@ Local setup at audit time: Python 3.9.13, no usable PyTorch/GPU runtime, and abo
 
 ## Designated remote-folder execution
 
-The user provided SSH access restricted to `/DATA/teaching/new-approach`. A clean clone and all new data, dependencies, logs and results were placed within that folder. The remote runtime is Python 3.10.12, PyTorch 2.6.0+cu124, torchvision 0.21.0+cu124 and NVIDIA RTX A5000. This differs from the PDF's suggested Python/PyTorch versions; the clone's `requirements.txt` does not pin those versions. At setup the folder's filesystem had 403 GB available.
+SSH access was restricted to the designated experiment directory. A clean clone and all new data, dependencies, logs and results were placed within that folder. The remote runtime is Python 3.10.12, PyTorch 2.6.0+cu124, torchvision 0.21.0+cu124 and NVIDIA RTX A5000. This differs from the PDF's suggested Python/PyTorch versions; the clone's `requirements.txt` does not pin those versions. At setup the folder's filesystem had 403 GB available.
 
 Regenerated white-patch attacked trajectories are at `results/onsetfree/phase2_iid_attack` and `results/onsetfree/phase2_noniid_attack` in that remote clone. `verify_trajectory.py` recorded 50 rounds, 500 client deltas, zero maximum float/integer reconstruction error, and zero final-endpoint mismatch for each. Their attack endpoints were IID **74.70% CA / 51.9333% ASR** and non-IID **71.59% / 29.3222%**, from their `final_results.json`. Relative to the older saved V2 references, IID differs by -0.31 CA and -4.13 ASR points; non-IID differs by +1.79 CA and -2.89 ASR points. The gap is reported rather than assumed away.
 

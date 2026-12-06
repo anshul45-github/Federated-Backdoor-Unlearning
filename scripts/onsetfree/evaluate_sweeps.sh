@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd /DATA/teaching/new-approach/repo
-export PYTHONPATH=/DATA/teaching/new-approach/deps:/DATA/teaching/new-approach/repo
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.."
+export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
 export OMP_NUM_THREADS=4
 for setting in iid noniid; do
   source_run="results/onsetfree/phase2_${setting}_attack"

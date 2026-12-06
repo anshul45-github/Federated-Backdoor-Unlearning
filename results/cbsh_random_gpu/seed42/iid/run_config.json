@@ -1,6 +1,6 @@
 {
   "method": "direction_preserving_tcug_lambda_0_plus_random_healing_3_rounds",
-  "source_run": "/DATA/teaching/tcug/results/checkerboard/iid_20261024_015516_rerun_001",
+  "source_run": "results/checkerboard/iid_20261024_015516_rerun_001",
   "source_config": {
     "experiment_name": "checkerboard4_iid_seed42",
     "num_clients": 10,
@@ -20,7 +20,7 @@
     "learning_rate": 0.01,
     "momentum": 0.9
   },
-  "repair_dir": "/DATA/teaching/tcug/results/direction_preserving_tcug/iid",
+  "repair_dir": "results/direction_preserving_tcug/iid",
   "repair_checkpoint": "lambda_0.pt",
   "repair_sha256": "48234bf5688f121844237b0ea445f520d1869711345a04bfc4b2d45e1279b925",
   "output_model_sha256": "6ff1174eeb8c24c41300c59f3b191d9c894581886c9fa19feb80e758e848dcc6",

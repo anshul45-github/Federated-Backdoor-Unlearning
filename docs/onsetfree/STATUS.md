@@ -9,4 +9,4 @@
 | 5 | Complete negative result | Leave-one-out CUSUM run for both partitions. IID alarmed 15/18 rounds early; non-IID did not alarm. Twenty-seven IID gates, including the registered +10 shift and post-hoc +20 shift, were evaluated; threshold trade-off plots were rendered. P3 refuted. See `ONSET_SUMMARY.md` and `stage5.DONE`. |
 | 6 | Complete with stated limits | All matched baselines, L0-L3 variants, three L1 seeds, per-class ASR, compute and storage measurements are in `summary_metrics.json` and `REPORT.md`. S0/S1/S2 and P1-P4 verdicts are explicit; 14 focused tests passed remotely. See `stage6.DONE`. |
 
-The remote clone is contained under `/DATA/teaching/new-approach`. Its white-patch V2 trajectories are new, matched sources; the existing checkerboard trajectories in the local checkout are different 4x4-trigger runs. Pre-existing uncommitted local changes were left untouched.
+The remote clone is in the designated experiment directory. Its white-patch V2 trajectories are new, matched sources; the existing checkerboard trajectories in the local checkout are different 4x4-trigger runs. Pre-existing uncommitted local changes were left untouched.

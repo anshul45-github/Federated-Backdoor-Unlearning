@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-cd /DATA/teaching/new-approach/repo
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.."
 export PYTHONUNBUFFERED=1
-export PYTHONPATH=/DATA/teaching/new-approach/deps:/DATA/teaching/new-approach/repo
+export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
 export OMP_NUM_THREADS=8
 
 for setting in iid noniid; do

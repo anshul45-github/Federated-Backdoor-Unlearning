@@ -1,6 +1,6 @@
 {
   "generated_utc": "2026-11-16T21:40:19.630592+00:00",
-  "provenance": "Matched V2 white-patch trajectories in /DATA/teaching/new-approach/repo; test metrics are evaluation-only",
+  "provenance": "Matched V2 white-patch trajectories; test metrics are evaluation-only",
   "partitions": {
     "iid": {
       "baselines": {
@@ -679,8 +679,8 @@
           }
         },
         "l3/iid/default/results.json": {
-          "source_run": "/DATA/teaching/new-approach/repo/results/onsetfree/phase2_iid_attack",
-          "input_model": "/DATA/teaching/new-approach/repo/results/onsetfree/l0/iid/l0.pt",
+          "source_run": "results/onsetfree/phase2_iid_attack",
+          "input_model": "results/onsetfree/l0/iid/l0.pt",
           "repair_rounds": 3,
           "communication_rounds": 3,
           "local_epochs_per_round": 2,
@@ -689,11 +689,11 @@
           "wall_seconds": 92.27028435299871,
           "client_flops": 9451054080000,
           "flops_formula": "repair_rounds * local_epochs_per_round * one_retained_client_epoch_flops; forward/backward ATen FLOPs only",
-          "cost_json": "/DATA/teaching/new-approach/repo/results/onsetfree/iid_cost.json"
+          "cost_json": "results/onsetfree/iid_cost.json"
         },
         "l3/iid/half_scale/results.json": {
-          "source_run": "/DATA/teaching/new-approach/repo/results/onsetfree/phase2_iid_attack",
-          "input_model": "/DATA/teaching/new-approach/repo/results/onsetfree/l0_sweep/iid/l0_k32_s0.5.pt",
+          "source_run": "results/onsetfree/phase2_iid_attack",
+          "input_model": "results/onsetfree/l0_sweep/iid/l0_k32_s0.5.pt",
           "repair_rounds": 3,
           "communication_rounds": 3,
           "local_epochs_per_round": 2,
@@ -702,7 +702,7 @@
           "wall_seconds": 93.18799296900397,
           "client_flops": 9451054080000,
           "flops_formula": "repair_rounds * local_epochs_per_round * one_retained_client_epoch_flops; forward/backward ATen FLOPs only",
-          "cost_json": "/DATA/teaching/new-approach/repo/results/onsetfree/iid_cost.json"
+          "cost_json": "results/onsetfree/iid_cost.json"
         },
         "gating/iid/evaluation.json": {
           "gate_shift0_alpha0.5_margin0": {
@@ -1020,7 +1020,7 @@
           },
           "methods": {
             "c1": {
-              "checkpoint": "/DATA/teaching/new-approach/repo/results/onsetfree/l0/iid/c1.pt",
+              "checkpoint": "results/onsetfree/l0/iid/c1.pt",
               "loss": 0.955973319709301,
               "accuracy_percent": 65.625,
               "loss_change": 0.273251049220562,
@@ -1028,7 +1028,7 @@
               "half_delta_H_delta": 0.39860236644744873
             },
             "l0": {
-              "checkpoint": "/DATA/teaching/new-approach/repo/results/onsetfree/l0/iid/l0.pt",
+              "checkpoint": "results/onsetfree/l0/iid/l0.pt",
               "loss": 0.8396777510643005,
               "accuracy_percent": 70.1171875,
               "loss_change": 0.15695548057556152,
@@ -1036,7 +1036,7 @@
               "half_delta_H_delta": 0.2785324454307556
             },
             "l1": {
-              "checkpoint": "/DATA/teaching/new-approach/repo/results/onsetfree/l1/iid/l1.pt",
+              "checkpoint": "results/onsetfree/l1/iid/l1.pt",
               "loss": 0.773589015007019,
               "accuracy_percent": 73.046875,
               "loss_change": 0.09086674451828003,
@@ -1048,8 +1048,8 @@
         },
         "iid_l1_cosine": {
           "role": "diagnostic only; counterfactual never enters method selection",
-          "attack_model": "/DATA/teaching/new-approach/repo/results/onsetfree/phase2_iid_attack/final_model.pt",
-          "counterfactual_model": "/DATA/teaching/new-approach/repo/results/onsetfree/counterfactual_iid/final_model.pt",
+          "attack_model": "results/onsetfree/phase2_iid_attack/final_model.pt",
+          "counterfactual_model": "results/onsetfree/counterfactual_iid/final_model.pt",
           "methods": {
             "l1": {
               "per_layer_cosine": {
@@ -1076,7 +1076,7 @@
           "trigger_size": 3,
           "models": {
             "attack": {
-              "checkpoint": "/DATA/teaching/new-approach/repo/results/onsetfree/phase2_iid_attack/final_model.pt",
+              "checkpoint": "results/onsetfree/phase2_iid_attack/final_model.pt",
               "overall_asr_percent": 51.93333333333333,
               "per_source_class_asr_percent": {
                 "1": 48.2,
@@ -1102,7 +1102,7 @@
               }
             },
             "counterfactual": {
-              "checkpoint": "/DATA/teaching/new-approach/repo/results/onsetfree/counterfactual_iid/final_model.pt",
+              "checkpoint": "results/onsetfree/counterfactual_iid/final_model.pt",
               "overall_asr_percent": 3.077777777777778,
               "per_source_class_asr_percent": {
                 "1": 2.5,
@@ -1128,7 +1128,7 @@
               }
             },
             "federaser_ecal1": {
-              "checkpoint": "/DATA/teaching/new-approach/repo/results/onsetfree/federaser_iid_ecal1/final_model.pt",
+              "checkpoint": "results/onsetfree/federaser_iid_ecal1/final_model.pt",
               "overall_asr_percent": 2.3333333333333335,
               "per_source_class_asr_percent": {
                 "1": 1.9,
@@ -1154,7 +1154,7 @@
               }
             },
             "federaser_ecal2": {
-              "checkpoint": "/DATA/teaching/new-approach/repo/results/onsetfree/federaser_iid_ecal2/final_model.pt",
+              "checkpoint": "results/onsetfree/federaser_iid_ecal2/final_model.pt",
               "overall_asr_percent": 2.8,
               "per_source_class_asr_percent": {
                 "1": 1.6,
@@ -1180,7 +1180,7 @@
               }
             },
             "c1": {
-              "checkpoint": "/DATA/teaching/new-approach/repo/results/onsetfree/l0/iid/c1.pt",
+              "checkpoint": "results/onsetfree/l0/iid/c1.pt",
               "overall_asr_percent": 0.1111111111111111,
               "per_source_class_asr_percent": {
                 "1": 0.0,
@@ -1206,7 +1206,7 @@
               }
             },
             "l0_default": {
-              "checkpoint": "/DATA/teaching/new-approach/repo/results/onsetfree/l0/iid/l0.pt",
+              "checkpoint": "results/onsetfree/l0/iid/l0.pt",
               "overall_asr_percent": 0.24444444444444444,
               "per_source_class_asr_percent": {
                 "1": 0.0,
@@ -1232,7 +1232,7 @@
               }
             },
             "l0_half_scale": {
-              "checkpoint": "/DATA/teaching/new-approach/repo/results/onsetfree/l0_sweep/iid/l0_k32_s0.5.pt",
+              "checkpoint": "results/onsetfree/l0_sweep/iid/l0_k32_s0.5.pt",
               "overall_asr_percent": 1.6555555555555554,
               "per_source_class_asr_percent": {
                 "1": 0.6,
@@ -1258,7 +1258,7 @@
               }
             },
             "l1_default": {
-              "checkpoint": "/DATA/teaching/new-approach/repo/results/onsetfree/l1/iid/l1.pt",
+              "checkpoint": "results/onsetfree/l1/iid/l1.pt",
               "overall_asr_percent": 1.3444444444444446,
               "per_source_class_asr_percent": {
                 "1": 0.7,
@@ -1284,7 +1284,7 @@
               }
             },
             "l3_default": {
-              "checkpoint": "/DATA/teaching/new-approach/repo/results/onsetfree/l3/iid/default/final_model.pt",
+              "checkpoint": "results/onsetfree/l3/iid/default/final_model.pt",
               "overall_asr_percent": 1.5666666666666667,
               "per_source_class_asr_percent": {
                 "1": 0.5,
@@ -1998,8 +1998,8 @@
           }
         },
         "l3/noniid/default/results.json": {
-          "source_run": "/DATA/teaching/new-approach/repo/results/onsetfree/phase2_noniid_attack",
-          "input_model": "/DATA/teaching/new-approach/repo/results/onsetfree/l0/noniid/l0.pt",
+          "source_run": "results/onsetfree/phase2_noniid_attack",
+          "input_model": "results/onsetfree/l0/noniid/l0.pt",
           "repair_rounds": 3,
           "communication_rounds": 3,
           "local_epochs_per_round": 2,
@@ -2008,11 +2008,11 @@
           "wall_seconds": 96.31453775399132,
           "client_flops": 9745716943872,
           "flops_formula": "repair_rounds * local_epochs_per_round * one_retained_client_epoch_flops; forward/backward ATen FLOPs only",
-          "cost_json": "/DATA/teaching/new-approach/repo/results/onsetfree/noniid_cost.json"
+          "cost_json": "results/onsetfree/noniid_cost.json"
         },
         "l3/noniid/half_scale/results.json": {
-          "source_run": "/DATA/teaching/new-approach/repo/results/onsetfree/phase2_noniid_attack",
-          "input_model": "/DATA/teaching/new-approach/repo/results/onsetfree/l0_sweep/noniid/l0_k32_s0.5.pt",
+          "source_run": "results/onsetfree/phase2_noniid_attack",
+          "input_model": "results/onsetfree/l0_sweep/noniid/l0_k32_s0.5.pt",
           "repair_rounds": 3,
           "communication_rounds": 3,
           "local_epochs_per_round": 2,
@@ -2021,7 +2021,7 @@
           "wall_seconds": 96.30053561000386,
           "client_flops": 9745716943872,
           "flops_formula": "repair_rounds * local_epochs_per_round * one_retained_client_epoch_flops; forward/backward ATen FLOPs only",
-          "cost_json": "/DATA/teaching/new-approach/repo/results/onsetfree/noniid_cost.json"
+          "cost_json": "results/onsetfree/noniid_cost.json"
         }
       },
       "costs": {
@@ -2148,7 +2148,7 @@
           },
           "methods": {
             "c1": {
-              "checkpoint": "/DATA/teaching/new-approach/repo/results/onsetfree/l0/noniid/c1.pt",
+              "checkpoint": "results/onsetfree/l0/noniid/c1.pt",
               "loss": 7.51511687040329,
               "accuracy_percent": 28.7109375,
               "loss_change": 6.73031847178936,
@@ -2156,7 +2156,7 @@
               "half_delta_H_delta": 7.616567611694336
             },
             "l0": {
-              "checkpoint": "/DATA/teaching/new-approach/repo/results/onsetfree/l0/noniid/l0.pt",
+              "checkpoint": "results/onsetfree/l0/noniid/l0.pt",
               "loss": 2.8416540175676346,
               "accuracy_percent": 37.109375,
               "loss_change": 2.056855618953705,
@@ -2164,7 +2164,7 @@
               "half_delta_H_delta": 1.731389045715332
             },
             "l1": {
-              "checkpoint": "/DATA/teaching/new-approach/repo/results/onsetfree/l1/noniid/l1.pt",
+              "checkpoint": "results/onsetfree/l1/noniid/l1.pt",
               "loss": 1.7568193525075912,
               "accuracy_percent": 44.7265625,
               "loss_change": 0.9720209538936615,
@@ -2176,8 +2176,8 @@
         },
         "noniid_l1_cosine": {
           "role": "diagnostic only; counterfactual never enters method selection",
-          "attack_model": "/DATA/teaching/new-approach/repo/results/onsetfree/phase2_noniid_attack/final_model.pt",
-          "counterfactual_model": "/DATA/teaching/new-approach/repo/results/onsetfree/counterfactual_noniid/final_model.pt",
+          "attack_model": "results/onsetfree/phase2_noniid_attack/final_model.pt",
+          "counterfactual_model": "results/onsetfree/counterfactual_noniid/final_model.pt",
           "methods": {
             "l1": {
               "per_layer_cosine": {
@@ -2204,7 +2204,7 @@
           "trigger_size": 3,
           "models": {
             "attack": {
-              "checkpoint": "/DATA/teaching/new-approach/repo/results/onsetfree/phase2_noniid_attack/final_model.pt",
+              "checkpoint": "results/onsetfree/phase2_noniid_attack/final_model.pt",
               "overall_asr_percent": 29.322222222222223,
               "per_source_class_asr_percent": {
                 "1": 29.7,
@@ -2230,7 +2230,7 @@
               }
             },
             "counterfactual": {
-              "checkpoint": "/DATA/teaching/new-approach/repo/results/onsetfree/counterfactual_noniid/final_model.pt",
+              "checkpoint": "results/onsetfree/counterfactual_noniid/final_model.pt",
               "overall_asr_percent": 3.411111111111111,
               "per_source_class_asr_percent": {
                 "1": 3.0,
@@ -2256,7 +2256,7 @@
               }
             },
             "federaser_ecal1": {
-              "checkpoint": "/DATA/teaching/new-approach/repo/results/onsetfree/federaser_noniid_ecal1/final_model.pt",
+              "checkpoint": "results/onsetfree/federaser_noniid_ecal1/final_model.pt",
               "overall_asr_percent": 2.511111111111111,
               "per_source_class_asr_percent": {
                 "1": 2.0,
@@ -2282,7 +2282,7 @@
               }
             },
             "federaser_ecal2": {
-              "checkpoint": "/DATA/teaching/new-approach/repo/results/onsetfree/federaser_noniid_ecal2/final_model.pt",
+              "checkpoint": "results/onsetfree/federaser_noniid_ecal2/final_model.pt",
               "overall_asr_percent": 2.588888888888889,
               "per_source_class_asr_percent": {
                 "1": 2.8,
@@ -2308,7 +2308,7 @@
               }
             },
             "c1": {
-              "checkpoint": "/DATA/teaching/new-approach/repo/results/onsetfree/l0/noniid/c1.pt",
+              "checkpoint": "results/onsetfree/l0/noniid/c1.pt",
               "overall_asr_percent": 1.0555555555555556,
               "per_source_class_asr_percent": {
                 "1": 2.1,
@@ -2334,7 +2334,7 @@
               }
             },
             "l0_default": {
-              "checkpoint": "/DATA/teaching/new-approach/repo/results/onsetfree/l0/noniid/l0.pt",
+              "checkpoint": "results/onsetfree/l0/noniid/l0.pt",
               "overall_asr_percent": 0.6888888888888889,
               "per_source_class_asr_percent": {
                 "1": 1.3,
@@ -2360,7 +2360,7 @@
               }
             },
             "l0_half_scale": {
-              "checkpoint": "/DATA/teaching/new-approach/repo/results/onsetfree/l0_sweep/noniid/l0_k32_s0.5.pt",
+              "checkpoint": "results/onsetfree/l0_sweep/noniid/l0_k32_s0.5.pt",
               "overall_asr_percent": 1.7777777777777777,
               "per_source_class_asr_percent": {
                 "1": 2.3,
@@ -2386,7 +2386,7 @@
               }
             },
             "l1_default": {
-              "checkpoint": "/DATA/teaching/new-approach/repo/results/onsetfree/l1/noniid/l1.pt",
+              "checkpoint": "results/onsetfree/l1/noniid/l1.pt",
               "overall_asr_percent": 5.844444444444444,
               "per_source_class_asr_percent": {
                 "1": 12.3,
@@ -2412,7 +2412,7 @@
               }
             },
             "l3_default": {
-              "checkpoint": "/DATA/teaching/new-approach/repo/results/onsetfree/l3/noniid/default/final_model.pt",
+              "checkpoint": "results/onsetfree/l3/noniid/default/final_model.pt",
               "overall_asr_percent": 2.2444444444444445,
               "per_source_class_asr_percent": {
                 "1": 2.5,

@@ -40,7 +40,7 @@ def collect(setting):
 def main():
     summary = {
         "generated_utc": datetime.now(timezone.utc).isoformat(),
-        "provenance": "Matched V2 white-patch trajectories in /DATA/teaching/new-approach/repo; test metrics are evaluation-only",
+        "provenance": "Matched V2 white-patch trajectories; test metrics are evaluation-only",
         "partitions": {setting: collect(setting) for setting in ("iid", "noniid")},
     }
     output = ROOT / "summary_metrics.json"
