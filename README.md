@@ -2,7 +2,7 @@
 
 **Removing a backdooring client's influence from a federated model while keeping its clean accuracy.** Course project (ISP) · CIFAR-10 · PyTorch
 
-[Research report (PDF)](output/pdf/Federated_Backdoor_Unlearning_Report.pdf) · [Slides (Canva)](https://canva.link/j120255q21wwyis) · [Experiment review](docs/PROJECT_EXPERIMENT_REVIEW.md) · [Detailed appendix](docs/PROJECT_EXPERIMENT_APPENDIX.md)
+[Research report (PDF)](docs/report/Federated_Backdoor_Unlearning_Report.pdf) · [Research report (Word)](docs/report/Federated_Backdoor_Unlearning_Report.docx) · [Slides (PDF)](docs/report/Final_Presentation.pdf) · [Slides (Canva)](https://canva.link/j120255q21wwyis) · [Experiment review](docs/PROJECT_EXPERIMENT_REVIEW.md) · [Detailed appendix](docs/PROJECT_EXPERIMENT_APPENDIX.md)
 
 ## Overview
 
@@ -75,7 +75,8 @@ configs/                               experiment configurations (v2 white-patch
 tests/                                 unit tests (tests/historical needs archived artifacts)
 results/                               saved metrics and run configurations; see results/README.md
 docs/                                  protocols, experiment review, appendix, walkthrough
-output/pdf/                            research report (PDF and Word) and figure assets
+docs/report/                           final report (PDF and Word) and slides (PDF)
+output/pdf/                            report coverage checklist and figure assets
 ```
 
 The onset-free correction study described in the report lives on the `onsetfree` branch. [Command index](scripts/README.md) · [Run index](results/README.md)
