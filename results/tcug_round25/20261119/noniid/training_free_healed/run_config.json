@@ -1,6 +1,6 @@
 {
   "method": "training_free_tcug_2_plus_3_rounds",
-  "source_run": "/DATA/teaching/tcug/results/checkerboard/noniid_20261024_150813_189",
+  "source_run": "results/checkerboard/noniid_20261024_150813_189",
   "source_config": {
     "experiment_name": "checkerboard4_noniid_seed42",
     "num_clients": 10,
@@ -20,7 +20,7 @@
     "learning_rate": 0.01,
     "momentum": 0.9
   },
-  "repair_dir": "/DATA/teaching/tcug/results/tcug_round25/20261119/noniid/training_free",
+  "repair_dir": "results/tcug_round25/20261119/noniid/training_free",
   "repair_checkpoint": "final_model.pt",
   "repair_sha256": "6fbd3ff510e525a7ec8501748deb9d9394255a5e7826ef832145152e9f0342e1",
   "output_model_sha256": "78936bf032d6c32714364af91eca78e4e091a407fcd534ac75f5bf2c17f11dd6",

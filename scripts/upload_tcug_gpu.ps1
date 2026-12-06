@@ -1,18 +1,31 @@
 [CmdletBinding()]
 param(
-    [string]$SshHost = 'teaching@172.18.40.115',
-    [int]$Port = 2692,
-    [string]$KeyPath = (Join-Path $env:USERPROFILE '.ssh\pcB_ed25519'),
+    [Parameter(Mandatory)]
+    [ValidateNotNullOrEmpty()]
+    [string]$SshHost,
+    [ValidateRange(1, 65535)]
+    [int]$Port,
+    [string]$KeyPath,
     [switch]$SshVerbose
 )
 
 $ErrorActionPreference = 'Stop'
-if (-not (Test-Path -LiteralPath $KeyPath -PathType Leaf)) {
-    throw "SSH key not found at $KeyPath"
+$sshOptions = @()
+if ($KeyPath) {
+    if (-not (Test-Path -LiteralPath $KeyPath -PathType Leaf)) {
+        throw "SSH key not found at $KeyPath"
+    }
+    $KeyPath = (Resolve-Path -LiteralPath $KeyPath).Path
+    $sshOptions += @('-i', $KeyPath, '-o', 'IdentitiesOnly=yes')
 }
-$KeyPath = (Resolve-Path -LiteralPath $KeyPath).Path
-$sshOptions = @('-i', $KeyPath, '-o', 'IdentitiesOnly=yes')
 if ($SshVerbose) { $sshOptions += '-v' }
+
+$sshPort = @()
+$scpPort = @()
+if ($PSBoundParameters.ContainsKey('Port')) {
+    $sshPort = @('-p', $Port)
+    $scpPort = @('-P', $Port)
+}
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $bundle = Join-Path $env:TEMP ("tcug-gpu-{0}.tar.gz" -f (Get-Date -Format 'yyyyMMdd_HHmmss_fff'))
@@ -49,7 +62,7 @@ foreach ($file in $files) {
     }
 }
 
-ssh @sshOptions -p $Port $SshHost 'mkdir -p "$HOME/tcug"'
+ssh @sshOptions @sshPort $SshHost 'mkdir -p "$HOME/tcug"'
 if ($LASTEXITCODE -ne 0) {
     throw "SSH setup failed (exit $LASTEXITCODE). Check the SSH message above or rerun with -SshVerbose."
 }
@@ -57,7 +70,7 @@ if ($LASTEXITCODE -ne 0) {
 tar.exe -czf $bundle --exclude=__pycache__ -C $repoRoot @files
 if ($LASTEXITCODE -ne 0) { throw 'Archive creation failed.' }
 
-scp @sshOptions -P $Port $bundle "${SshHost}:tcug/tcug-gpu.tar.gz"
+scp @sshOptions @scpPort $bundle "${SshHost}:tcug/tcug-gpu.tar.gz"
 if ($LASTEXITCODE -ne 0) { throw "Upload failed. The local archive is at $bundle" }
 
 Write-Host "Uploaded to ${SshHost}:~/tcug/tcug-gpu.tar.gz"

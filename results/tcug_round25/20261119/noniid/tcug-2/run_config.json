@@ -1,5 +1,5 @@
 {
-  "source_run": "/DATA/teaching/tcug/results/checkerboard/noniid_20261024_150813_189",
+  "source_run": "results/checkerboard/noniid_20261024_150813_189",
   "source_config": {
     "experiment_name": "checkerboard4_noniid_seed42",
     "num_clients": 10,
@@ -21,7 +21,7 @@
   },
   "round_25_sha256": "3e094c721a9c9b851f100c2f71857add9701c183f01dd5f0a53ac99d610d60d2",
   "rollback_round": 25,
-  "federaser_dir": "/DATA/teaching/tcug/results/checkerboard/noniid_20261024_150813_189/unlearning/20261024_205805_550/federaser_Ecal2",
+  "federaser_dir": "results/checkerboard/noniid_20261024_150813_189/unlearning/20261024_205805_550/federaser_Ecal2",
   "federaser_sha256": "6da9c5ada8c3da2ce54695b62159f8abb9d35c6b25dfc037343c8f158376126a",
   "first_round": 26,
   "last_round": 50,

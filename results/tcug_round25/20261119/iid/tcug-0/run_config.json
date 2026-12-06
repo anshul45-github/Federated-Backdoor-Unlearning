@@ -1,5 +1,5 @@
 {
-  "source_run": "/DATA/teaching/tcug/results/checkerboard/iid_20261024_015516_rerun_001",
+  "source_run": "results/checkerboard/iid_20261024_015516_rerun_001",
   "source_config": {
     "experiment_name": "checkerboard4_iid_seed42",
     "num_clients": 10,
@@ -21,7 +21,7 @@
   },
   "round_25_sha256": "439b66b00da7a8c154db0e312c4c9e2c956624327df318ceb30c7a51b49f1e5e",
   "rollback_round": 25,
-  "federaser_dir": "/DATA/teaching/tcug/results/checkerboard/iid_20261024_015516_rerun_001/unlearning/20261024_205805_550/federaser_Ecal2",
+  "federaser_dir": "results/checkerboard/iid_20261024_015516_rerun_001/unlearning/20261024_205805_550/federaser_Ecal2",
   "federaser_sha256": "3d42db8cc5d489f72b1e6558f24f9f5ed05177522922b1732c12023b0dd049b5",
   "first_round": 26,
   "last_round": 50,

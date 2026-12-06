@@ -1,6 +1,6 @@
 {
   "method": "training_free_tcug_2",
-  "source_run": "/DATA/teaching/tcug/results/checkerboard/iid_20261024_015516_rerun_001",
+  "source_run": "results/checkerboard/iid_20261024_015516_rerun_001",
   "source_config": {
     "experiment_name": "checkerboard4_iid_seed42",
     "num_clients": 10,

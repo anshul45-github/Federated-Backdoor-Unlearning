@@ -1,6 +1,6 @@
 # Checkerboard unlearning results
 
-Source run: `/DATA/teaching/tcug/results/checkerboard/noniid_20261024_150813_189`.
+Source run: `results/checkerboard/noniid_20261024_150813_189`.
 Method: training_free_tcug_2. Partition: noniid.
 
 | Model | Clean accuracy % | Checkerboard ASR % |
