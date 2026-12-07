@@ -90,7 +90,7 @@ docs/report/                           final report (PDF and Word) and slides (P
 output/pdf/                            report coverage checklist and figure assets
 ```
 
-The onset-free correction study described in the report lives on the `onsetfree` branch. [Command index](scripts/README.md) · [Run index](results/README.md)
+The onset-free correction study uses its own matched white-patch trajectories. Its source, runners, and saved results are in `src/unlearning/onsetfree/`, `scripts/onsetfree/`, and `results/onsetfree/`. [Study report](results/onsetfree/REPORT.md) · [Command index](scripts/README.md) · [Run index](results/README.md)
 
 ## Experiment setup
 
