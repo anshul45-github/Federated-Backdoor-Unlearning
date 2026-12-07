@@ -1,34 +1,35 @@
-import torch
+import argparse
+import json
+from pathlib import Path
+
 from src.data.cifar10 import get_cifar10_dataloaders
 from src.data.fl_partition import create_iid_partitions, create_noniid_partitions
+from src.data.partition_artifacts import partition_artifact_path, read_partition_indices
 
-def check_partitions(setting_name, recreated_partitions, saved_path):
-    saved_partitions = torch.load(saved_path, weights_only=False)
-    if "partitions" in saved_partitions:
-        saved_partitions = saved_partitions["partitions"]
-    elif "client_partitions" in saved_partitions:
-        saved_partitions = saved_partitions["client_partitions"]
-        
-    for c in range(10):
-        if not isinstance(recreated_partitions[c], list):
-            recreated_idx = sorted(recreated_partitions[c].indices)
+
+def main():
+    parser = argparse.ArgumentParser(description="Regenerate seeded CIFAR-10 partitions and verify their exact order.")
+    parser.add_argument("--source_run", type=Path, action="append", help="Completed run directory. May be repeated.")
+    parser.add_argument("--data_dir", default="data")
+    args = parser.parse_args()
+    sources = args.source_run or [Path("results/phase2") / f"{part}_attack_logged" for part in ("iid", "noniid")]
+    train, _ = get_cifar10_dataloaders(args.data_dir, batch_size=64, use_fake=False)
+
+    for source in sources:
+        config = json.loads((source / "config.json").read_text(encoding="utf-8-sig"))
+        if config["partition_type"] == "iid":
+            regenerated, _ = create_iid_partitions(train.dataset, config["num_clients"], config["seed"])
+        elif config["partition_type"] == "noniid":
+            regenerated, _ = create_noniid_partitions(
+                train.dataset, config["num_clients"], config["dirichlet_alpha"], config["seed"],
+            )
         else:
-            recreated_idx = sorted(recreated_partitions[c])
-            
-        if not isinstance(saved_partitions[c], list):
-            saved_idx = sorted(saved_partitions[c].indices)
-        else:
-            saved_idx = sorted(saved_partitions[c])
-            
-        assert recreated_idx == saved_idx, f"[{setting_name}] Client {c} mismatch"
-        print(f"[{setting_name}] Client {c}: indices match exactly.")
+            raise ValueError(f"Unsupported partition type in {source}")
+        saved = read_partition_indices(partition_artifact_path(source))
+        if saved != [partition.indices for partition in regenerated]:
+            raise ValueError(f"Saved indices do not match the seeded partition order in {source}")
+        print(f"{source}: ordered indices match for all {len(saved)} clients")
 
-train_loader, _ = get_cifar10_dataloaders(batch_size=64, use_fake=False)
-dataset = train_loader.dataset
 
-iid_parts, _ = create_iid_partitions(dataset, num_clients=10, seed=42)
-check_partitions("IID", iid_parts, "results/phase2/iid_attack_logged/client_partitions.pt")
-
-niid_parts, _ = create_noniid_partitions(dataset, num_clients=10, alpha=0.5, seed=42)
-check_partitions("Non-IID", niid_parts, "results/phase2/noniid_attack_logged/client_partitions.pt")
-
+if __name__ == "__main__":
+    main()

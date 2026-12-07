@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 import torch
-from torch.utils.data import Subset
+from src.data.partition_artifacts import load_client_partitions, partition_artifact_path
 
 from scripts.run_checkerboard_unlearning import evaluate, read_json, sha256
 from scripts.run_experiment_v2 import create_untriggered_baseline_loader, run_fl_simulation
@@ -60,14 +60,7 @@ def main():
 
     donor_hash = sha256(donor)
     train, test = get_cifar10_dataloaders(str(args.data_dir), config["batch_size"])
-    # The trusted local partition artifact contains pickled Subset objects.
-    saved = torch.load(source / "client_partitions.pt", map_location="cpu", weights_only=False)
-    if isinstance(saved, dict):
-        saved = saved.get("partitions", saved.get("client_partitions"))
-    partitions = [Subset(train.dataset, subset.indices) for subset in saved]
-    all_indices = sorted(int(index) for subset in partitions for index in subset.indices)
-    if len(partitions) != 10 or all_indices != list(range(len(train.dataset))):
-        raise ValueError("Saved partitions must cover the CIFAR-10 training set exactly once")
+    partitions = load_client_partitions(partition_artifact_path(source), train.dataset, config["num_clients"])
 
     static_update = None
     selector = None

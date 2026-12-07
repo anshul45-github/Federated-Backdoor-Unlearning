@@ -13,6 +13,7 @@ import time
 
 from src.data.cifar10 import get_cifar10_dataloaders
 from src.data.fl_partition import create_iid_partitions, create_noniid_partitions
+from src.data.partition_artifacts import save_partition_indices
 from src.data.backdoor import create_asr_dataloader, PoisonedDataset
 from src.models.small_cnn import SmallCNN
 from src.utils.attack_report import prepare_output_directory, write_attack_report
@@ -264,7 +265,7 @@ def main():
     with open(os.path.join(args.output_dir, "client_class_histograms.json"), "w") as f:
         json.dump(distributions, f, indent=4)
         
-    torch.save(partitions, os.path.join(args.output_dir, "client_partitions.pt"))
+    save_partition_indices(args.output_dir, partitions)
         
     asr_loader = create_asr_dataloader(test_loader, target_class=config["target_class"], trigger_size=config["trigger_size"],
                                      batch_size=config["batch_size"], trigger_type=config["trigger_type"])

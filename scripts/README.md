@@ -25,7 +25,7 @@ The [run index](../results/README.md) records saved outputs and local trajectory
 
 ## Matched five-client healing
 
-The runner needs the original attacked run's `config.json`, `final_model.pt`, and `client_partitions.pt`, plus the matching `run_config.json` and `lambda_0.pt` from [direction-preserving TCUG](run_direction_preserving_tcug.py). The saved model and partition files are local artifacts. Run these commands from the repository root to reproduce the IID comparison on CUDA.
+The runner needs the original attacked run's `config.json`, `final_model.pt`, and `client_partition_indices.json` (or the legacy `client_partitions.pt`), plus the matching `run_config.json` and `lambda_0.pt` from [direction-preserving TCUG](run_direction_preserving_tcug.py). The index lists reconstruct client subsets using local CIFAR-10. Run these commands from the repository root to reproduce the IID comparison on CUDA.
 
 ```text
 python -m scripts.run_training_free_tcug_followup --source_run results/checkerboard/iid_20261024_015516_rerun_001 --repair_dir results/direction_preserving_tcug/iid --output_dir results/cbsh_reproduction/iid --repair_lambda 0 --cbsh --cbsh_clients_per_round 5 --cbsh_validation_per_class 100 --cbsh_validation_seed 2026 --require_cuda

@@ -11,6 +11,7 @@ import numpy as np
 import time
 
 from src.data.cifar10 import get_cifar10_dataloaders
+from src.data.partition_artifacts import load_client_partitions, partition_artifact_path
 from src.data.backdoor import create_asr_dataloader
 from src.models.small_cnn import SmallCNN
 from src.training.train_utils import train_epoch, evaluate_extended
@@ -46,10 +47,11 @@ def main():
     with open(os.path.join(output_dir, "config.json"), "w") as f:
         json.dump(config, f, indent=4)
         
-    _, test_loader = get_cifar10_dataloaders("./data", batch_size=config["batch_size"], use_fake=False)
+    train_loader, test_loader = get_cifar10_dataloaders("./data", batch_size=config["batch_size"], use_fake=False)
     
     # Load exact same partitions from the logged non-iid attack run
-    partitions = torch.load("results/phase2/noniid_attack_logged/client_partitions.pt", weights_only=False)
+    partition_path = partition_artifact_path("results/phase2/noniid_attack_logged")
+    partitions = load_client_partitions(partition_path, train_loader.dataset, config["num_clients"])
     
     asr_loader = create_asr_dataloader(test_loader, target_class=config["target_class"], trigger_size=config["trigger_size"], batch_size=config["batch_size"])
     untriggered_loader = create_untriggered_baseline_loader(test_loader, target_class=config["target_class"], batch_size=config["batch_size"])

@@ -1,4 +1,5 @@
 import torch
+from src.data.partition_artifacts import partition_artifact_path, read_partition_indices
 import os
 import copy
 import time
@@ -13,7 +14,7 @@ def main():
     device = torch.device("cpu") # Subtraction is just arithmetic, cpu is fine
     
     # Load partitions to calculate c0_weight
-    partitions = torch.load("results/phase2/noniid_attack_logged/client_partitions.pt", map_location=device, weights_only=False)
+    partitions = read_partition_indices(partition_artifact_path("results/phase2/noniid_attack_logged"))
     n_0 = len(partitions[0])
     N = sum(len(p) for p in partitions)
     c0_weight = n_0 / N

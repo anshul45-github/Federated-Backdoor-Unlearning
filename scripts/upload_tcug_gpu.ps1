@@ -42,10 +42,14 @@ $files = @(
 )
 
 foreach ($run in $runs) {
+    $partitionFile = "$run/client_partition_indices.json"
+    if (-not (Test-Path -LiteralPath (Join-Path $repoRoot $partitionFile) -PathType Leaf)) {
+        $partitionFile = "$run/client_partitions.pt"
+    }
     $files += @(
         "$run/config.json",
         "$run/metrics_per_round.csv",
-        "$run/client_partitions.pt",
+        $partitionFile,
         "$run/final_model.pt",
         "$run/trajectory/round_029/global_model.pt",
         "$run/unlearning/20261024_205805_550/federaser_Ecal2/run_config.json",

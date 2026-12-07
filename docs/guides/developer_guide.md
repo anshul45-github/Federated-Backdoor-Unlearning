@@ -92,7 +92,9 @@ python scripts/data/check_cifar100.py
 
 > [!IMPORTANT]
 > **What can run immediately vs. what requires trajectory regeneration**:
-> The Git repository tracks all evaluated global model checkpoints, configurations, logs, and evaluation scripts (~75 MB total). However, to avoid exceeding Git storage limits, large raw per-round client delta directories (`trajectory/`, ~2.2 GB) and pickled datasets (`client_partitions.pt`, ~1.48 GB) are excluded.
+> Git tracks configurations, evaluation scripts, and result summaries. Model checkpoints and raw trajectories are local artifacts. New runs save ordered client indices in `client_partition_indices.json` and rebuild subsets from local CIFAR-10. Older runs can supply their trusted local `client_partitions.pt` instead.
+
+Run `python -m scripts.verification.verify_partitions --source_run <run-directory>` to regenerate the split from the run's seed and partition configuration and compare every saved index in order.
 
 ### A. What Runs Immediately (Without Retraining)
 Using the committed checkpoints in `results/` and `results/phase2/`, the following commands execute immediately:
@@ -129,7 +131,7 @@ Using the committed checkpoints in `results/` and `results/phase2/`, the followi
 ### B. What Requires Trajectory Regeneration
 FedEraser (`scripts/baseline/run_federaser_v5.py`) and historical update subtraction (`scripts/baseline/run_subtraction.py`) require the following inputs:
 - `results/phase2/{iid,noniid}_attack_logged/trajectory/round_{r:03d}/delta_client_{c:02d}.pt` (Rounds 1–50, Clients 1–9)
-- `results/phase2/{iid,noniid}_attack_logged/client_partitions.pt`
+- `results/phase2/{iid,noniid}_attack_logged/client_partition_indices.json` or the legacy `client_partitions.pt`
 - `results/phase2/{iid,noniid}_attack_logged/initial_model.pt` *(already committed)*
 - `results/phase2/{iid,noniid}_counterfactual/final_model.pt` *(already committed)*
 
@@ -152,7 +154,7 @@ PYTHONPATH=. python scripts/run_experiment_v2.py \
 
 > [!NOTE]
 > **Trajectory Output Counts & Validation Status**:
-> - **File Counts**: Each trajectory generation command executes 50 rounds with 10 clients per round, generating exactly **500 client-update delta files per setting** (`trajectory/round_{r:03d}/delta_client_{c:02d}.pt` for rounds 1–50 and clients 0–9), or **1,000 client-update files combined** across both IID and Non-IID if all updates are successfully logged. Each round also saves the round-level `global_model.pt` checkpoint, alongside `client_partitions.pt` and `client_class_histograms.json`.
+> - **File Counts**: Each trajectory generation command executes 50 rounds with 10 clients per round, generating exactly **500 client-update delta files per setting** (`trajectory/round_{r:03d}/delta_client_{c:02d}.pt` for rounds 1–50 and clients 0–9), or **1,000 client-update files combined** across both IID and Non-IID if all updates are successfully logged. Each round also saves `global_model.pt`. The run folder contains `client_partition_indices.json` and `client_class_histograms.json`.
 > - **Validation Status**: The full 50-round trajectory regeneration has **not** been executed end-to-end to avoid long retraining times and to strictly protect existing baseline artifacts; full 50-round regeneration remains **unverified end-to-end**. However, the script mechanics, directory creation, per-client delta serialization, and partition metadata generation were verified via a controlled 1-round smoke test with temporary outputs. Note that running trajectory regeneration requires CIFAR-10 data extracted at `./data/cifar-10-batches-py`.
 
 

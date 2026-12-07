@@ -13,6 +13,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from src.utils.attack_report import prepare_output_directory
+from src.data.partition_artifacts import load_client_partitions, partition_artifact_path
 from src.unlearning.component_patching import (CHANNEL_COUNT, CHANNEL_KEYS, assert_only_selected_changed,
     channel_rankings, choose_prefix, choose_stage1_setting, effects, patch_channels, stratified_split, weight_drift)
 
@@ -95,8 +96,8 @@ def inspect_source(args):
     for path in paths.values():
         if not path.is_file():
             raise FileNotFoundError(path)
-    if args.calibration_steps and not (source / "client_partitions.pt").is_file():
-        raise FileNotFoundError("Clean calibration requires source client_partitions.pt to exclude Client 0")
+    if args.calibration_steps:
+        partition_artifact_path(source)
     return source, config, recorded, paths
 
 
@@ -236,18 +237,11 @@ def calibrate(torch, model, before, selected_channels, source, config, args, dev
     from torchvision import datasets, transforms
     from src.utils.seed import set_seed
     set_seed(config["seed"] + 100000)
-    saved = torch.load(source / "client_partitions.pt", map_location="cpu", weights_only=False)
-    if not isinstance(saved, list):
-        saved = saved.get("partitions", saved.get("client_partitions"))
-    if not isinstance(saved, list) or len(saved) != config["num_clients"]:
-        raise ValueError("Unexpected partition serialization")
-    indices = [int(i) for c, part in enumerate(saved) if c != config["malicious_client_id"] for i in part.indices]
-    forgotten = set(int(i) for i in saved[config["malicious_client_id"]].indices)
-    if len(set(indices)) != len(indices) or forgotten.intersection(indices):
-        raise ValueError("Calibration client partitions overlap")
     transform = transforms.Compose([transforms.ToTensor(),
         transforms.Normalize((0.4914, 0.4822, 0.4465), (0.2023, 0.1994, 0.2010))])
     train = datasets.CIFAR10(str(args.data_dir), train=True, download=False, transform=transform)
+    partitions = load_client_partitions(partition_artifact_path(source), train, config["num_clients"])
+    indices = [i for c, part in enumerate(partitions) if c != config["malicious_client_id"] for i in part.indices]
     loader = torch.utils.data.DataLoader(torch.utils.data.Subset(train, indices), batch_size=64, shuffle=True,
                                          generator=torch.Generator().manual_seed(config["seed"] + 100000))
     model.load_state_dict(before)
@@ -334,7 +328,7 @@ def main(argv=None):
     source, config, recorded, paths = inspect_source(args)
     inputs = {key: {"path": str(path), "sha256": sha256(path)} for key, path in paths.items()}
     if args.calibration_steps:
-        partition_path = source / "client_partitions.pt"
+        partition_path = partition_artifact_path(source)
         inputs["calibration_partitions"] = {"path": str(partition_path), "sha256": sha256(partition_path)}
     if args.check_only:
         print(json.dumps({"source": str(source), "final_round": config["num_rounds"], "inputs": inputs}, indent=2))

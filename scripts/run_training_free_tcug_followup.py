@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 import torch
-from torch.utils.data import Subset
+from src.data.partition_artifacts import load_client_partitions, partition_artifact_path
 
 from scripts.run_checkerboard_unlearning import evaluate, read_json, sha256
 from scripts.run_experiment_v2 import create_untriggered_baseline_loader, run_fl_simulation
@@ -73,16 +73,10 @@ def main():
         raise ValueError(f"Expected a verified {endpoint} checkpoint from this 50-round source")
 
     train, test = get_cifar10_dataloaders(str(args.data_dir), config["batch_size"])
-    partitions_file = args.source_run / "client_partitions.pt"
-    # Trust the original local run artifact, which contains pickled Subset objects.
-    saved = torch.load(partitions_file, map_location="cpu", weights_only=False)
-    if isinstance(saved, dict):
-        saved = saved.get("partitions", saved.get("client_partitions"))
-    partitions = [Subset(train.dataset, subset.indices) for subset in saved]
-    indices = sorted(int(i) for subset in partitions for i in subset.indices)
-    if (len(partitions) != 10 or indices != list(range(len(train.dataset)))
-            or [len(subset) for subset in partitions] != metadata["client_sample_counts"]):
-        raise ValueError("Saved partitions must cover CIFAR-10 and match the repaired run's client counts")
+    partitions_file = partition_artifact_path(args.source_run)
+    partitions = load_client_partitions(partitions_file, train.dataset, config["num_clients"])
+    if [len(subset) for subset in partitions] != metadata["client_sample_counts"]:
+        raise ValueError("Saved partitions must match the repaired run's client counts")
 
     clients = tuple(range(1, 10))
     healing = None

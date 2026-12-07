@@ -1,4 +1,5 @@
 import torch
+from src.data.partition_artifacts import partition_artifact_path, read_partition_indices
 import torchvision
 import torchvision.transforms as transforms
 import torch.nn as nn
@@ -136,10 +137,10 @@ def stage_a():
     assert h_init1 == h_init2, f"Initial model hash mismatch: {h_init1} != {h_init2}"
     print("[Pass] Initial model SHA-256 hashes match.")
     
-    h_part1 = hash_file("results/phase1/noniid_attack/client_partitions.pt")
-    h_part2 = hash_file("results/phase2/noniid_attack_logged/client_partitions.pt")
-    assert h_part1 == h_part2, f"Client partition hash mismatch: {h_part1} != {h_part2}"
-    print("[Pass] Client partition hashes match.")
+    split1 = read_partition_indices(partition_artifact_path("results/phase1/noniid_attack"))
+    split2 = read_partition_indices(partition_artifact_path("results/phase2/noniid_attack_logged"))
+    assert split1 == split2, "Client partition index lists differ"
+    print("[Pass] Ordered client partition indices match.")
     
     csv1 = read_csv_rounds("results/phase1/noniid_attack/metrics_per_round.csv")
     csv2 = read_csv_rounds("results/phase2/noniid_attack_logged/metrics_per_round.csv")
