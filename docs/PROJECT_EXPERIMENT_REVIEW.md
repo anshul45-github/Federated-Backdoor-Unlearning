@@ -1,11 +1,11 @@
 # Federated backdoor unlearning — project experiment review
 
-**As of 18 November 2026.** Covers the historical 20-client prototype, the 50-round white-patch and checkerboard benchmarks, the TCUG experiments, and the regenerated onset-free study. The [experiment appendix](PROJECT_EXPERIMENT_APPENDIX.md) has every saved onset-free sweep cell, the complete TCUG run inventory, and links to all component patch candidates and round-level results.
+**Updated 8 December 2026 with the seed-43 and seed-44 CPU runs.** Covers the historical 20-client prototype, the 50-round white-patch and checkerboard benchmarks, the TCUG experiments, and the regenerated onset-free study. The [experiment appendix](PROJECT_EXPERIMENT_APPENDIX.md) has every saved onset-free sweep cell, the TCUG run inventory, and links to component patch candidates and round-level results.
 
 ## What the project found
 
 - **Subtraction was fast and often erased the trigger response at a large cost to utility.** On the original non-IID white-patch run, CA fell from 69.80% to 28.04% as ASR fell from 32.21% to 0.87%. On the extreme-skew checkerboard run, subtraction and KD both collapsed to 100% target prediction. Two-epoch FedEraser was the strongest conventional utility-preserving baseline across these saved settings.
-- **The strongest saved checkerboard repair trade-off came from training-free TCUG-2 followed by three clean rounds.** At round 53 it reached **75.57% CA / 0.16% ASR IID** and **70.70% / 0.24% non-IID**, improving both endpoint metrics over the saved round-50 FedEraser checkpoint in each partition. It used the known pre-attack donor window and additional labeled client training. The checkerboard study has no independently retrained client-excluded reference.
+- **Training-free TCUG-2 followed by three clean rounds lowered checkerboard ASR in all six matched comparisons with FedEraser.** Clean accuracy rose in five pairs and fell by 0.14 pp in seed-44 IID. The method used the known pre-attack donor window and three rounds of additional labeled client training. [Paired results](#paired-federaser-and-tcug-comparison)
 - **Counterfactual fidelity is a separate outcome.** In the historical factorial, FedEraser's clean agreement with retraining fell from 89.63% to 64.13% when high label skew and size imbalance co-occurred, even though CA stayed near 75%. The effect is descriptive on one partition per cell.
 - **The onset-free study found an inexpensive IID result and a persistent non-IID utility problem.** Registered half-scale L0 at rank 32 reached **73.54% / 1.66% IID** with zero new client training. Its non-IID counterpart reached **56.48% / 1.78%**. Stable curvature transfer and three clean rounds recovered much of the utility at higher cost. The prespecified Taylor recurrence and onset detector failed.
 
@@ -13,7 +13,7 @@
 
 CA means clean accuracy. ASR is the share of triggered non-target inputs predicted as the target class. UTR is the target prediction rate on the same non-target inputs without a trigger. CF agreement is prediction agreement with an independently retrained client-excluded model, where available. Values are percentages unless marked as percentage points (pp), seconds, or FLOPs. Tables with paired values use **CA / ASR** unless specified.
 
-The historical benchmark used CIFAR-10, SmallCNN, 20 clients with 10 selected per round, and 100 rounds. Its frozen evaluation uses 7,500 clean images, with target examples excluded for ASR and 2,500 separate CIFAR-10 examples reserved for historical KD. Some preliminary training and evaluation reports use other populations. The later protocol uses CIFAR-10 and SmallCNN with 10 clients, full participation during base training, sample-weighted FedAvg, 50 rounds, two local epochs, and seed 42. IID and the saved Dirichlet α = 0.5 draw are the main partitions. CA uses 10,000 clean images, ASR and UTR use 9,000 non-target images, and the target is class 0 (airplane). Checkerboard component selection uses two half-test splits. [Historical benchmark](baseline/canonical_benchmark.md) · [50-round protocol](baseline/EXPERIMENT_PROTOCOL.md) · [Metrics](baseline/METHODS_AND_METRICS.md)
+The historical benchmark used CIFAR-10, SmallCNN, 20 clients with 10 selected per round, and 100 rounds. Its frozen evaluation uses 7,500 clean images, with target examples excluded for ASR and 2,500 separate CIFAR-10 examples reserved for historical KD. Some preliminary training and evaluation reports use other populations. The later protocol uses CIFAR-10 and SmallCNN with 10 clients, full participation during base training, sample-weighted FedAvg, 50 rounds, and two local epochs. The original runs use seed 42. The paired FedEraser and TCUG runs add seeds 43 and 44. IID and Dirichlet α = 0.5 are the main partitions. CA uses 10,000 clean images, ASR and UTR use 9,000 non-target images, and the target is class 0 (airplane). Checkerboard component selection uses two half-test splits. [Historical benchmark](baseline/canonical_benchmark.md) · [50-round protocol](baseline/EXPERIMENT_PROTOCOL.md) · [Metrics](baseline/METHODS_AND_METRICS.md)
 
 ## 1. Historical prototype and unlearning baselines
 
@@ -132,6 +132,8 @@ Grafting reduced IID CA relative to TCUG-0 in the completed GPU batch comparison
 
 ### Direct checkpoint edits and three-round healing
 
+The direct-edit variant comparison below uses seed 42.
+
 | Endpoint | IID CA / ASR | Non-IID CA / ASR |
 |---|---:|---:|
 | Training-free TCUG, fixed donor mean | 72.86 / 0.09 | 69.67 / 0.12 |
@@ -141,8 +143,23 @@ Grafting reduced IID CA relative to TCUG-0 in the completed GPU batch comparison
 | Rolling training-free TCUG-2 | 50.68 / 0.03 | 40.86 / 0.24 |
 
 - **Fixed mean and top-three donors:** Both replace the weighted C0 contribution at the endpoint for rounds 30–50 with estimates from rounds 20–29. Fixed-mean TCUG adjusts all floating tensors, including BN buffers, and uses no cap. TCUG-2 selects by retained-update cosine and keeps attacked BN buffers. It had no clipping in either partition. The fixed mean retained 0.94 pp more CA IID and 1.15 pp more non-IID. Donor selection and BN policy both change in that comparison. [Fixed mean](../results/training_free_tcug/) · [Top-three](../results/training_free_tcug_2/)
-- **Healing:** Compared with its GPU starting checkpoint, training-free TCUG-2 plus three rounds recovered **3.66 / 2.18 pp** CA (IID/non-IID), with ASR rising **0.11 / 0.13 pp** using unrounded values. Versus the FedEraser endpoints, it gained **0.38 / 0.52 pp** CA and reduced ASR by **1.02 / 0.70 pp**. It finished at round 53 after nine-client FedAvg for three additional rounds. [GPU follow-up](../results/tcug_followup_gpu/20261115_144254/)
+- **Healing:** Compared with its GPU starting checkpoint, training-free TCUG-2 plus three rounds recovered **3.66 / 2.18 pp** CA (IID/non-IID), with ASR rising **0.11 / 0.13 pp** using unrounded values. It finished at round 53 after nine-client FedAvg for three additional rounds. [GPU follow-up](../results/tcug_followup_gpu/20261115_144254/)
 - **Rolling window:** This variant retained rounds 1–5, then recursively reconstructed rounds 6–50 using the preceding five C0 updates. Clipping occurred in 14/45 IID and 20/45 non-IID rounds. It had much lower CA than fixed-window TCUG-2 in both partitions. Donor recursion and the number of replaced rounds changed together. [Rolling-window results](../results/training_free_rolling_tcug_2/)
+
+### Paired FedEraser and TCUG comparison
+
+Each pair uses the same attacked trajectory and evaluation device. FedEraser uses two calibration epochs and ends at round 50. Training-free TCUG-2 uses clean donors from rounds 20–29, then runs three clean FedAvg rounds with C1–C9 and ends at round 53. Deltas are TCUG minus FedEraser, calculated before rounding.
+
+| Seed | Evaluation device | Partition | FedEraser CA / ASR | TCUG-2 + 3 CA / ASR | Δ CA (pp) | Δ ASR (pp) |
+|---:|---|---|---:|---:|---:|---:|
+| 42 | GPU | IID | 75.19 / 1.18 | 75.57 / 0.16 | +0.38 | −1.02 |
+| 42 | GPU | Non-IID | 70.18 / 0.94 | 70.70 / 0.24 | +0.52 | −0.70 |
+| 43 | CPU | IID | 74.89 / 2.18 | 75.09 / 0.92 | +0.20 | −1.26 |
+| 43 | CPU | Non-IID | 72.24 / 2.14 | 72.59 / 1.01 | +0.35 | −1.13 |
+| 44 | CPU | IID | 75.59 / 1.32 | 75.45 / 0.29 | −0.14 | −1.03 |
+| 44 | CPU | Non-IID | 72.00 / 0.63 | 73.20 / 0.14 | +1.20 | −0.49 |
+
+The ASR reductions ranged from 0.49 to 1.26 pp. Non-IID clean accuracy increased in all three seeds. IID accuracy changed by +0.38, +0.20, and −0.14 pp, respectively. Every seed-by-partition pair uses one trajectory. Seed 42 used GPU evaluation, and the CPU replications used seeds 43 and 44, so the data describe within-pair effects and do not isolate the effect of changing hardware. [Paired comparison CSV](../results/tcug_seed_comparison/comparison.csv) · [Run details](PROJECT_EXPERIMENT_APPENDIX.md#paired-federaser-and-tcug-results)
 
 ### Direction-preserving TCUG and selective healing
 
@@ -225,4 +242,4 @@ L3 continues for three benign FedAvg rounds from the default or half-scale L0. D
 
 ## Coverage and limits
 
-The review uses the checked-out TCUG results, the main branch's historical documentation, the onset-free branch's measured report and compact data, and the saved onset-free run inventory on the GPU host. It records recoverable metrics, repeat batches, incomplete attempts and superseded results. Checkpoints were not retrained or reevaluated for this review. Older centralized and early FL endpoints and some exploratory attempt metrics are absent from the inspected project records. Phase 7D, adaptive-attack experiments, independently held-out benign model selection, attack-seed replication and midpoint curvature appear as proposed or untested work in the reviewed records. [Project walkthrough](PROJECT_WALKTHROUGH.md) · [Source import manifest](../archive/manifests/source_import_manifest.md) · [Experiment appendix](PROJECT_EXPERIMENT_APPENDIX.md)
+The review uses saved TCUG results, the main branch's historical documentation, and the onset-free branch's measured report and run inventory. The seed-43 and seed-44 CPU runs extend the paired checkerboard headline comparison. Older centralized and early FL endpoints and some exploratory attempt metrics are absent from the inspected project records. Phase 7D, adaptive-attack experiments, independently held-out benign model selection, and midpoint curvature appear as proposed or untested work. [Project walkthrough](PROJECT_WALKTHROUGH.md) · [Source import manifest](../archive/manifests/source_import_manifest.md) · [Experiment appendix](PROJECT_EXPERIMENT_APPENDIX.md)

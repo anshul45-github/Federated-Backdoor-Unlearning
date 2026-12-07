@@ -127,6 +127,23 @@ All 64 single-channel trials and all 780 prefix evaluations, including k = 0 and
 
 ## TCUG continuations and repairs
 
+### Paired FedEraser and TCUG results
+
+Each seed and partition uses a shared 50-round 4×4 checkerboard attack trajectory. FedEraser uses two calibration epochs. Training-free TCUG-2 selects three donors from rounds 20–29 to replace C0 updates in rounds 30–50, then heals with C1–C9 in rounds 51–53. The seed-43 and seed-44 pairs ran on CPU with PyTorch `2.8.0+cpu` at source revision `02860ae`. Both seed-42 endpoints were evaluated on GPU with PyTorch `2.8.0+cu128`. CA uses 10,000 clean CIFAR-10 test images and ASR uses the same 9,000 triggered non-target examples within each pair. Deltas are TCUG minus FedEraser, calculated from unrounded values.
+
+| Seed | Evaluation device | Partition | FedEraser CA / ASR | TCUG-2 + 3 CA / ASR | Δ CA (pp) | Δ ASR (pp) |
+|---:|---|---|---:|---:|---:|---:|
+| 42 | GPU | IID | 75.19 / 1.18 | 75.57 / 0.16 | +0.38 | −1.02 |
+| 42 | GPU | Non-IID | 70.18 / 0.94 | 70.70 / 0.24 | +0.52 | −0.70 |
+| 43 | CPU | IID | 74.89 / 2.18 | 75.09 / 0.92 | +0.20 | −1.26 |
+| 43 | CPU | Non-IID | 72.24 / 2.14 | 72.59 / 1.01 | +0.35 | −1.13 |
+| 44 | CPU | IID | 75.59 / 1.32 | 75.45 / 0.29 | −0.14 | −1.03 |
+| 44 | CPU | Non-IID | 72.00 / 0.63 | 73.20 / 0.14 | +1.20 | −0.49 |
+
+The paired CSV retains the original precision of the endpoint metrics. The source checkpoint hashes matched within each CPU pair. [Paired comparison CSV](../results/tcug_seed_comparison/comparison.csv) · [Seed-42 FedEraser reevaluations](../results/tcug_gpu/20261115_120004/tcug-0/) · [Seed-42 TCUG follow-up](../results/tcug_followup_gpu/20261115_144254/)
+
+### Saved continuation, repair, and healing endpoints
+
 Each row is a saved outcome or last checkpoint in an incomplete run. Comparison CSVs also contain the baselines reevaluated for each run. TCUG-0 through TCUG-2 continuation endpoints are round 50. Healing endpoints are round 53. Direct edits start from round 50.
 
 | Experiment | Run / partition | Evaluated endpoint | CA | ASR | UTR | Macro F1 |

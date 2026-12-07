@@ -15,11 +15,11 @@ We benchmark three baselines (historical-update subtraction, subtraction plus kn
 
 ![Training-free TCUG-2 followed by three clean FedAvg rounds: clean accuracy and attack success rate by round, IID and non-IID](docs/assets/healing.png)
 
-*Training-free TCUG-2 and the three clean rounds that follow it. Round 50 is the GPU-remeasured direct edit. Segments join measured endpoints only.*
+*Seed-42 GPU run of training-free TCUG-2 and its three clean rounds. Round 50 is the GPU-remeasured direct edit. Segments join measured endpoints only.*
 
 ## Headline results
 
-4×4 checkerboard backdoor on CIFAR-10, seed 42. CA is clean accuracy and ASR is attack success rate, both in percent. Baselines are round-50 endpoints; the last row is round 53.
+4×4 checkerboard backdoor on CIFAR-10, seed 42. CA is clean accuracy and ASR is attack success rate, both in percent. The baselines are round-50 endpoints. The last row is round 53.
 
 | Endpoint | IID CA | IID ASR | Non-IID CA | Non-IID ASR |
 |---|---:|---:|---:|---:|
@@ -29,13 +29,24 @@ We benchmark three baselines (historical-update subtraction, subtraction plus kn
 | FedEraser, 2 calibration epochs | 75.19 | 1.18 | 70.18 | 0.94 |
 | **Training-free TCUG-2 + three clean rounds** | **75.57** | **0.16** | **70.70** | **0.24** |
 
-Training-free TCUG-2 followed by three clean FedAvg rounds finished numerically ahead of FedEraser on both metrics in both partitions: +0.38 CA points and −1.02 ASR points IID, +0.52 and −0.70 non-IID. The conventional baselines trade one metric for the other: subtraction removes the backdoor but costs clean accuracy (31.25% non-IID), and FedEraser keeps accuracy but leaves more residual ASR.
+### Paired FedEraser and TCUG comparison across three seeds
 
-How much of the gap over FedEraser is signal? Three same-seed TCUG-0 runs (two GPU batches and one CPU run, [section 4](#gpu-endpoint-comparison)) differ from each other by up to 0.29 CA and 0.19 ASR points IID and 0.30 and 0.26 non-IID. That is a rough proxy, since the headline run itself was run once. The ASR reductions over FedEraser are 5.4× and 2.7× that range, so the lower ASR is the clearer part of the result. The clean-accuracy gains are only 1.3× and 1.7× the range and should be read as comparable to FedEraser, not better. See the limitations below. [IID results](results/tcug_followup_gpu/20261115_144254/iid/comparison.csv) · [Non-IID results](results/tcug_followup_gpu/20261115_144254/noniid/comparison.csv)
+Within each seed and partition, two-epoch FedEraser and training-free TCUG-2 plus three clean rounds use the same attacked trajectory and evaluation device. Deltas are TCUG minus FedEraser in percentage points (pp), calculated before rounding.
+
+| Seed | Evaluation device | Partition | FedEraser CA / ASR | TCUG-2 + 3 CA / ASR | Δ CA (pp) | Δ ASR (pp) |
+|---:|---|---|---:|---:|---:|---:|
+| 42 | GPU | IID | 75.19 / 1.18 | 75.57 / 0.16 | +0.38 | −1.02 |
+| 42 | GPU | Non-IID | 70.18 / 0.94 | 70.70 / 0.24 | +0.52 | −0.70 |
+| 43 | CPU | IID | 74.89 / 2.18 | 75.09 / 0.92 | +0.20 | −1.26 |
+| 43 | CPU | Non-IID | 72.24 / 2.14 | 72.59 / 1.01 | +0.35 | −1.13 |
+| 44 | CPU | IID | 75.59 / 1.32 | 75.45 / 0.29 | −0.14 | −1.03 |
+| 44 | CPU | Non-IID | 72.00 / 0.63 | 73.20 / 0.14 | +1.20 | −0.49 |
+
+TCUG-2 plus three clean rounds lowered ASR in all six pairs, by 0.49 to 1.26 pp. Clean accuracy was higher in five pairs, with changes ranging from −0.14 to +1.20 pp. [Paired comparison CSV](results/tcug_seed_comparison/comparison.csv) · [Run details](docs/PROJECT_EXPERIMENT_APPENDIX.md#paired-federaser-and-tcug-results)
 
 ## Scope and limitations
 
-- **Single seed, single trajectory.** Every checkerboard result uses seed 42 and one attacked trajectory per partition. Repeated TCUG-0 runs with that seed differ by up to 0.29 CA and 0.19 ASR points IID and 0.30 and 0.26 non-IID, so differences of that size, for example between TCUG-0/1/2 and FedEraser, are not evidence of a real effect.
+- **Three seeds for the headline comparison.** Seeds 42–44 each use one attacked trajectory per partition. Seed 42 uses GPU evaluation and seeds 43–44 use CPU, so between-seed changes can reflect both hardware and the seed. The remaining checkerboard comparisons use seed 42.
 - **No retrained reference on the checkerboard runs.** The white-patch study compares against a client-excluded retrain (M_CF). The checkerboard runs have none, so they measure backdoor removal and utility, not agreement with retraining. No result here certifies that a client's influence has been erased.
 - **The grafting variants assume a known clean window.** Training-free TCUG-2 takes its donors from C0's updates in rounds 20–29 (the continuation variants use rounds 25–29), all before the attack starts in round 30. Direction-preserving TCUG does not use the onset, but at λ = 0 it leaves only about 65% (IID) and 27.5% (non-IID) clean accuracy before healing.
 - **The headline row includes extra training.** Training-free TCUG-2 on its own reached 71.91% CA / 0.04% ASR IID and 68.52% / 0.11% non-IID. The headline numbers add three FedAvg rounds with labeled data from clients C1–C9.
@@ -83,7 +94,7 @@ The onset-free correction study described in the report lives on the `onsetfree`
 
 ## Experiment setup
 
-The reported 50-round experiments use CIFAR-10, SmallCNN, sample-weighted FedAvg, 10 clients, and seed 42. Client 0 introduces the backdoor. The main non-IID partition uses Dirichlet α = 0.5. Clean accuracy (CA) uses 10,000 test images, and attack success rate (ASR) is the fraction of 9,000 triggered non-target test images predicted as the target class. Tables report percentages unless otherwise stated.
+The reported 50-round experiments use CIFAR-10, SmallCNN, sample-weighted FedAvg, and 10 clients. The original runs use seed 42. The paired FedEraser and TCUG comparison adds seeds 43 and 44. Client 0 introduces the backdoor. The main non-IID partition uses Dirichlet α = 0.5. Clean accuracy (CA) uses 10,000 test images, and attack success rate (ASR) is the fraction of 9,000 triggered non-target test images predicted as the target class. Tables report percentages unless otherwise stated.
 
 ## 1. Original study — 3×3 white-patch attack
 
@@ -196,7 +207,7 @@ Compared with original TCUG-2, training-free TCUG-2 lowered ASR by **1.44 percen
 
 ### Training-free TCUG-2 + three clean FedAvg rounds
 
-The follow-up initializes from the training-free TCUG-2 repaired checkpoint and runs rounds **51–53** with C1–C9 on their original labeled CIFAR-10 partitions. The repaired and continued endpoints were evaluated on the same GPU. The IID repaired checkpoint measured 71.91% CA on GPU and 71.92% in the earlier CPU evaluation above. The table uses the GPU starting values for the before/after comparison. [Direct repair runner](scripts/run_training_free_tcug.py) · [Three-round follow-up runner](scripts/run_training_free_tcug_followup.py)
+The follow-up initializes from the training-free TCUG-2 repaired checkpoint and runs rounds **51–53** with C1–C9 on their original labeled CIFAR-10 partitions. For seed 42, the repaired and continued endpoints were evaluated on the same GPU. The IID repaired checkpoint measured 71.91% CA on GPU and 71.92% in the earlier CPU evaluation above. This table uses the seed-42 GPU starting values. [Direct repair runner](scripts/run_training_free_tcug.py) · [Three-round follow-up runner](scripts/run_training_free_tcug_followup.py)
 
 | Endpoint | IID CA | IID ASR | Non-IID CA | Non-IID ASR |
 |---|---:|---:|---:|---:|
@@ -210,7 +221,7 @@ The follow-up initializes from the training-free TCUG-2 repaired checkpoint and 
 - **Versus subtraction:** The follow-up gained **7.36 points** of clean accuracy IID and **39.45 points** non-IID, with ASR **0.13** and **0.11 points** higher.
 - **Versus KD and FedEraser:** The follow-up reached higher clean accuracy and lower ASR than both in each saved partition. Against FedEraser, clean accuracy rose by **0.38 points IID** and **0.52 points non-IID**, with ASR lower by **1.02** and **0.70 points**, respectively.
 
-Differences use unrounded ASR values. These results cover one seed per partition and use round 53 as the endpoint. The continuation uses standard FedAvg, and the training-free repair supplying its starting weights recorded zero clipped grafts. [IID GPU comparison](results/tcug_followup_gpu/20261115_144254/iid/comparison.csv) · [Non-IID GPU comparison](results/tcug_followup_gpu/20261115_144254/noniid/comparison.csv)
+Differences use unrounded ASR values. The seed-42 training-free repair recorded zero clipped grafts. [IID GPU comparison](results/tcug_followup_gpu/20261115_144254/iid/comparison.csv) · [Non-IID GPU comparison](results/tcug_followup_gpu/20261115_144254/noniid/comparison.csv) · [Three-seed paired comparison](#paired-federaser-and-tcug-comparison-across-three-seeds)
 
 ### Rolling-window training-free TCUG-2
 
