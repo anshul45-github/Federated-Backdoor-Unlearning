@@ -9,37 +9,25 @@ Welcome to the **Client-Level Backdoor Unlearning in Federated Learning** reposi
 ### Clone the Repository
 ```bash
 # Clone the repository (default branch: main)
-git clone https://github.com/mankiratsaini2005/ISP-Client-Level-Backdoor-Unlearning.git
-cd ISP-Client-Level-Backdoor-Unlearning
+git clone https://github.com/anshul45-github/Federated-Backdoor-Unlearning.git
+cd Federated-Backdoor-Unlearning
 ```
 
 ### Environment Installation
-The project dependencies are specified in `requirements.txt`:
-```text
-torch
-torchvision
-numpy
-pandas
-matplotlib
-pyyaml
-tqdm
-pytest
-```
-- **Tested & Verified Environment**: Python 3.11.6, PyTorch 2.14.0, Torchvision 0.29.0, NumPy 2.4.6, Pandas 3.0.5, Matplotlib 3.11.1, PyYAML 6.0.3, tqdm 4.70.0, pytest 9.1.1.
-- **Compatibility Notice**: All experiments, numerical baselines, and test suites were verified exclusively under Python 3.11.6 and PyTorch 2.14.0. While standard `torch.nn`, `torch.optim`, and `weights_only=True` support are used, compatibility with other Python versions (such as Python 3.10 or 3.12+) or other PyTorch versions is explicitly **unverified**. Teammates should strictly use the verified environment to ensure deterministic reproducibility.
+The requirements file pins PyTorch 2.8.0 and its paired Torchvision release, 0.23.0. The saved TCUG and CBSH GPU run configurations record PyTorch `2.8.0+cu128`. The older PyTorch 2.14.0 entry describes the historical import manifest. [TCUG GPU run](../../results/tcug_followup_gpu/20261115_144254/iid/run_config.json) · [CBSH GPU run](../../results/cbsh_gpu/20261116_193407/iid/run_config.json) · [Historical import manifest](../../archive/manifests/source_import_manifest.md)
 
-Create and activate the virtual environment:
+Create and activate the virtual environment, then select the wheel index for your device. For CPU, use `https://download.pytorch.org/whl/cpu` in the first install command. The CUDA index shown below installs the build used for the saved GPU runs. [Official PyTorch wheel matrix](https://pytorch.org/get-started/previous-versions/#v280)
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 
-pip install --upgrade pip
-pip install -r requirements.txt
+python -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu128
+python -m pip install -r requirements.txt
 ```
 
 Verify the environment:
 ```bash
-python -c "import torch, torchvision; print('PyTorch:', torch.__version__, '| CUDA/MPS:', torch.cuda.is_available() or hasattr(torch.backends, 'mps'))"
+python -c "import torch, torchvision; print(torch.__version__, torchvision.__version__, 'CUDA available:', torch.cuda.is_available())"
 ```
 
 ---
@@ -104,7 +92,9 @@ python scripts/data/check_cifar100.py
 
 > [!IMPORTANT]
 > **What can run immediately vs. what requires trajectory regeneration**:
-> The Git repository tracks all evaluated global model checkpoints, configurations, logs, and evaluation scripts (~75 MB total). However, to avoid exceeding Git storage limits, large raw per-round client delta directories (`trajectory/`, ~2.2 GB) and pickled datasets (`client_partitions.pt`, ~1.48 GB) are excluded.
+> Git tracks configurations, evaluation scripts, and result summaries. Model checkpoints and raw trajectories are local artifacts. New runs save ordered client indices in `client_partition_indices.json` and rebuild subsets from local CIFAR-10. Older runs can supply their trusted local `client_partitions.pt` instead.
+
+Run `python -m scripts.verification.verify_partitions --source_run <run-directory>` to regenerate the split from the run's seed and partition configuration and compare every saved index in order.
 
 ### A. What Runs Immediately (Without Retraining)
 Using the committed checkpoints in `results/` and `results/phase2/`, the following commands execute immediately:
@@ -141,7 +131,7 @@ Using the committed checkpoints in `results/` and `results/phase2/`, the followi
 ### B. What Requires Trajectory Regeneration
 FedEraser (`scripts/baseline/run_federaser_v5.py`) and historical update subtraction (`scripts/baseline/run_subtraction.py`) require the following inputs:
 - `results/phase2/{iid,noniid}_attack_logged/trajectory/round_{r:03d}/delta_client_{c:02d}.pt` (Rounds 1–50, Clients 1–9)
-- `results/phase2/{iid,noniid}_attack_logged/client_partitions.pt`
+- `results/phase2/{iid,noniid}_attack_logged/client_partition_indices.json` or the legacy `client_partitions.pt`
 - `results/phase2/{iid,noniid}_attack_logged/initial_model.pt` *(already committed)*
 - `results/phase2/{iid,noniid}_counterfactual/final_model.pt` *(already committed)*
 
@@ -164,7 +154,7 @@ PYTHONPATH=. python scripts/run_experiment_v2.py \
 
 > [!NOTE]
 > **Trajectory Output Counts & Validation Status**:
-> - **File Counts**: Each trajectory generation command executes 50 rounds with 10 clients per round, generating exactly **500 client-update delta files per setting** (`trajectory/round_{r:03d}/delta_client_{c:02d}.pt` for rounds 1–50 and clients 0–9), or **1,000 client-update files combined** across both IID and Non-IID if all updates are successfully logged. Each round also saves the round-level `global_model.pt` checkpoint, alongside `client_partitions.pt` and `client_class_histograms.json`.
+> - **File Counts**: Each trajectory generation command executes 50 rounds with 10 clients per round, generating exactly **500 client-update delta files per setting** (`trajectory/round_{r:03d}/delta_client_{c:02d}.pt` for rounds 1–50 and clients 0–9), or **1,000 client-update files combined** across both IID and Non-IID if all updates are successfully logged. Each round also saves `global_model.pt`. The run folder contains `client_partition_indices.json` and `client_class_histograms.json`.
 > - **Validation Status**: The full 50-round trajectory regeneration has **not** been executed end-to-end to avoid long retraining times and to strictly protect existing baseline artifacts; full 50-round regeneration remains **unverified end-to-end**. However, the script mechanics, directory creation, per-client delta serialization, and partition metadata generation were verified via a controlled 1-round smoke test with temporary outputs. Note that running trajectory regeneration requires CIFAR-10 data extracted at `./data/cifar-10-batches-py`.
 
 

@@ -1,8 +1,22 @@
-> This walkthrough records an earlier checkout. For the reorganised copy and its local datasets and trajectories, see [the run index](../results/README.md).
-
 # Complete project walkthrough
 
-Prepared from this checkout on 23 October 2026. This is an explanation of the existing work, not a record of newly executed training. Existing source code and experimental artifacts were left unchanged.
+## TCUG and CBSH experiments
+
+Temporal Clean Update Grafting (TCUG) uses clean updates from Client 0 to repair the checkerboard model. The continuation runs start from a saved global checkpoint and train Clients 1–9. TCUG-0 uses retained clients only, TCUG-1 adds a static clean graft, and TCUG-2 selects the top three clean donors by cosine similarity each round. Training-free TCUG-2 edits the attacked endpoint using saved updates. The headline follow-up adds three clean FedAvg rounds with all nine retained clients.
+
+Class-balanced selective healing (CBSH) starts from the λ = 0 direction-preserving TCUG checkpoint. It holds out 100 training images per class from the retained partitions, then uses per-class validation recall and each client's remaining class counts to select five clients per round. The matched random control shares the checkpoint, holdout, and five-client budget.
+
+| Method | Entry point | Saved results |
+|---|---|---|
+| TCUG-0, TCUG-1, TCUG-2 continuation | [`run_checkerboard_rollback.py`](../scripts/run_checkerboard_rollback.py) with `--variant tcug-0`, `--variant tcug-1`, or `--variant tcug-2` | [GPU runs](../results/tcug_gpu/) · [Round-25 batch](../results/tcug_round25/20261119/) |
+| Training-free TCUG-2 | [`run_training_free_tcug.py`](../scripts/run_training_free_tcug.py) | [Direct edits](../results/training_free_tcug_2/) |
+| Training-free TCUG-2 followed by three clean rounds | [`run_training_free_tcug_followup.py`](../scripts/run_training_free_tcug_followup.py) | [IID and non-IID comparisons](../results/tcug_followup_gpu/20261115_144254/) |
+| Direction-preserving TCUG | [`run_direction_preserving_tcug.py`](../scripts/run_direction_preserving_tcug.py) | [λ sweep](../results/direction_preserving_tcug/) |
+| CBSH and matched random control | [`run_training_free_tcug_followup.py`](../scripts/run_training_free_tcug_followup.py) with `--repair_lambda 0 --cbsh`. Add `--random_client_seed 42` for the control. | [CBSH runs](../results/cbsh_gpu/20261116_193407/) · [Random control runs](../results/cbsh_random_gpu/seed42/) |
+
+The saved comparisons include endpoint metrics and run configurations. The CBSH and matched random runs also record per-round metrics and client-selection histories. [Runner guide](../scripts/README.md) · [Results index](../results/README.md) · [Experiment review](PROJECT_EXPERIMENT_REVIEW.md)
+
+The baseline walkthrough below describes the checkout as of 23 October 2026.
 
 ## 1. What this project studies
 
@@ -195,13 +209,13 @@ Corrections include rerunning canonical D1 with poison ratio 0.1 instead of the 
 
 ```text
 project/
+  archive/
+    docs/                  Historical experiment reports and audits
+    scripts/               Historical staged experiment implementations
+    manifests/             Import provenance and checksum inventory
   configs/                 Current v2 experiment inputs
     _archive/              Older centralized, FL, attack, and staged settings
   docs/                    Protocols, explanations, research reports, audits
-  manifests/               Import provenance and inventory notes
-  presentation/
-    current/               Current 27-slide Phase 1/2 presentation draft
-    historical/            Three older proposal/progress decks
   results/                 Phase 1 checkpoints, tables, figures, smoke outputs
     iid_clean/
     iid_attack/
@@ -222,7 +236,6 @@ project/
     audit_stage1/
     federaser/             Original, intermediate, and corrected runs
   scripts/                 Training, evaluation, plotting, and audit entrypoints
-    _archive/              Historical staged experiment implementation
   src/
     data/                  Dataset loading, partitioning, trigger wrappers
     models/                SmallCNN
@@ -327,7 +340,7 @@ Each group names an exact parent directory. Each original file appears once. Def
 | `pytest.ini` | Active test discovery/import settings; isolates historical/archive tests. |
 | `README.md` | Document: ISP Project: Client-Level Backdoor Unlearning in Federated Learning; 1. Quick Start & Setup; Clone the repository (default branch: main); Create virtual environment and install dependencies. |
 | `requirements.txt` | Unpinned dependency list: Torch, Torchvision, NumPy, Pandas, Matplotlib, PyYAML, tqdm, pytest. |
-| `manifests/historical/manifests\historical\sha256_manifest.txt` | Historical 51-entry SHA-256 manifest; current mismatches and omitted paths explained above. |
+| [`archive/manifests/historical/sha256_manifest.txt`](../archive/manifests/historical/sha256_manifest.txt) | Historical 51-entry SHA-256 manifest with its original paths. |
 | `scripts/data/check_cifar100.py` | CIFAR-100 local dataset loading probe with integrity bypass; not an FL smoke test. |
 
 ### configs
@@ -803,7 +816,7 @@ Each group names an exact parent directory. Each original file appears once. Def
 | `verify_agreements.py` | Independently count selected IID reference agreement and target predictions. |
 | `verify_partitions.py` | Compare regenerated IID/Non-IID sample indices with saved partition objects. |
 
-### scripts/_archive
+### archive/scripts
 
 | File | Explanation |
 |---|---|

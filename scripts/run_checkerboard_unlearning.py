@@ -15,6 +15,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from src.utils.attack_report import prepare_output_directory
+from src.data.partition_artifacts import load_client_partitions, partition_artifact_path
 
 
 def read_json(path):
@@ -77,8 +78,8 @@ def validate_inputs(args):
                if not (source / "trajectory" / f"round_{r:03d}" / f"delta_client_{c:02d}.pt").is_file()]
     if missing:
         raise FileNotFoundError(f"Missing {len(missing)} required historical updates, first: {missing[0]}. Use a --log_trajectory attacked run.")
-    if args.method == "federaser" and not (source / "client_partitions.pt").is_file():
-        raise FileNotFoundError(source / "client_partitions.pt")
+    if args.method == "federaser":
+        partition_artifact_path(source)
     sub = (args.subtraction_dir or source / "unlearning/subtraction").resolve()
     if args.method == "kd":
         metadata = read_json(sub / "run_config.json")
@@ -130,9 +131,7 @@ def reconstruct(torch, source, config, model, device, args):
     from src.unlearning.federaser import calibrate_update
     from src.utils.seed import set_seed
     train, _ = get_cifar10_dataloaders(str(args.data_dir), config["batch_size"])
-    saved = torch.load(source / "client_partitions.pt", map_location="cpu", weights_only=False)
-    if not isinstance(saved, list):
-        saved = saved.get("partitions", saved.get("client_partitions"))
+    saved = load_client_partitions(partition_artifact_path(source), train.dataset, config["num_clients"])
     if config["partition_type"] == "iid":
         regenerated, _ = create_iid_partitions(train.dataset, 10, config["seed"])
     else:

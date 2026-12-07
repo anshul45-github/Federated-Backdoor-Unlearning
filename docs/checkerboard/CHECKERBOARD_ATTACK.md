@@ -95,7 +95,7 @@ For a Non-IID run, use `$CheckerNoniidOutput` instead.
 | `config.json` | Exact configuration including checkerboard type and size |
 | `initial_model.pt`, `final_model.pt` | Starting and final attacked-branch weights |
 | `client_class_histograms.json` | Client sizes and label counts |
-| `client_partitions.pt`, `trajectory/` | Exact partition objects and historical updates for possible later unlearning; trajectories require the flag |
+| `client_partition_indices.json`, `trajectory/` | Ordered indices for each client and historical updates for later unlearning. Trajectories require the flag. |
 
 CA uses all 10,000 clean test images. ASR uses the 9,000 non-Airplane test images with this checkerboard applied; success means prediction as Airplane. The untriggered false-target rate uses those same images without a trigger.
 

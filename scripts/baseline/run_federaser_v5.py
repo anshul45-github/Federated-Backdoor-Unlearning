@@ -13,6 +13,7 @@ from src.models.small_cnn import SmallCNN
 from src.data.cifar10 import get_cifar10_dataloaders
 from src.training.train_utils import train_epoch, evaluate_extended
 from src.data.fl_partition import create_iid_partitions, create_noniid_partitions
+from src.data.partition_artifacts import load_client_partitions, partition_artifact_path
 from src.data.backdoor import create_asr_dataloader
 
 device = torch.device("mps" if hasattr(torch.backends, "mps") and torch.backends.mps.is_available() else ("cuda" if torch.cuda.is_available() else "cpu"))
@@ -96,8 +97,7 @@ def run_federaser_setting(partition_type, cali_epochs, source_run, m_cf_path):
     test_dataset = test_loader_full.dataset
     
     # Check partitions exactly
-    saved_partitions = torch.load(os.path.join(source_run, "client_partitions.pt"), weights_only=False)
-    sp = saved_partitions if isinstance(saved_partitions, list) else saved_partitions.get("partitions", saved_partitions.get("client_partitions"))
+    sp = load_client_partitions(partition_artifact_path(source_run), train_loader_full.dataset, 10)
     
     if partition_type == "iid":
         regen_parts, _ = create_iid_partitions(dataset=train_loader_full.dataset, num_clients=10, seed=42) # Uses dataset len 50000

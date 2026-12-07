@@ -6,7 +6,7 @@ import torch
 # Mock the federated run by running it for 1 round, disable attack, exclude client 0
 sys.path.insert(0, os.path.abspath("."))
 try:
-    from scripts._archive.run_federated import run_federated
+    from archive.scripts.run_federated import run_federated
 except ImportError:
     from scripts.run_federated import run_federated
 
