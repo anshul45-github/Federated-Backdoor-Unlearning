@@ -1,6 +1,6 @@
 # Federated Backdoor Unlearning
 
-**Removing a backdooring client's influence from a federated model while keeping its clean accuracy.** Course project (ISP) · CIFAR-10 · PyTorch
+**Removing a backdooring client's influence from a federated model while keeping its clean accuracy.** Course project (Information Security & Privacy) · CIFAR-10 · PyTorch
 
 [Research report (PDF)](docs/report/Federated_Backdoor_Unlearning_Report.pdf) · [Research report (Word)](docs/report/Federated_Backdoor_Unlearning_Report.docx) · [Slides (PDF)](docs/report/Final_Presentation.pdf) · [Slides (Canva)](https://canva.link/j120255q21wwyis) · [Experiment review](docs/PROJECT_EXPERIMENT_REVIEW.md) · [Detailed appendix](docs/PROJECT_EXPERIMENT_APPENDIX.md)
 
@@ -340,7 +340,7 @@ Both partitions use selection seed 42, so the random control draws the same clie
 
 ## Setup and reproducibility
 
-Create and activate a Python environment, then install dependencies with `python -m pip install -r requirements.txt`. For GPU runs, install the PyTorch and Torchvision builds compatible with the host's NVIDIA driver and check `torch.cuda.is_available()` before launching. The reported GPU logs record PyTorch `2.8.0+cu128`. Run the active tests with `python -m pytest`. Tests in `tests/historical/` require historical artifacts.
+Create and activate a Python environment, then install dependencies with `python -m pip install -r requirements.txt`. The requirements pin PyTorch 2.8.0 and Torchvision 0.23.0. The TCUG and CBSH GPU run records report PyTorch `2.8.0+cu128`. To reproduce that build, install the CUDA 12.8 wheels before installing the remaining requirements. The developer guide gives the commands for CUDA 12.8 and CPU. Run the active tests with `python -m pytest`. Tests in `tests/historical/` require historical artifacts. [Environment setup](docs/guides/developer_guide.md#environment-installation)
 
 Git tracks the experiment code, configurations, and result summaries. Model checkpoints (`*.pt`) are excluded by `.gitignore`; this repository contains no tracked `.pt` files. The reported metrics can be inspected in the committed CSVs. Rerunning checkpoint-based evaluations requires obtaining or regenerating the corresponding checkpoints and trajectories.
 

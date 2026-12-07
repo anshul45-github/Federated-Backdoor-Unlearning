@@ -14,32 +14,20 @@ cd Federated-Backdoor-Unlearning
 ```
 
 ### Environment Installation
-The project dependencies are specified in `requirements.txt`:
-```text
-torch
-torchvision
-numpy
-pandas
-matplotlib
-pyyaml
-tqdm
-pytest
-```
-- **Tested & Verified Environment**: Python 3.11.6, PyTorch 2.14.0, Torchvision 0.29.0, NumPy 2.4.6, Pandas 3.0.5, Matplotlib 3.11.1, PyYAML 6.0.3, tqdm 4.70.0, pytest 9.1.1.
-- **Compatibility Notice**: All experiments, numerical baselines, and test suites were verified exclusively under Python 3.11.6 and PyTorch 2.14.0. While standard `torch.nn`, `torch.optim`, and `weights_only=True` support are used, compatibility with other Python versions (such as Python 3.10 or 3.12+) or other PyTorch versions is explicitly **unverified**. Teammates should strictly use the verified environment to ensure deterministic reproducibility.
+The requirements file pins PyTorch 2.8.0 and its paired Torchvision release, 0.23.0. The saved TCUG and CBSH GPU run configurations record PyTorch `2.8.0+cu128`. The older PyTorch 2.14.0 entry describes the historical import manifest. [TCUG GPU run](../../results/tcug_followup_gpu/20261115_144254/iid/run_config.json) · [CBSH GPU run](../../results/cbsh_gpu/20261116_193407/iid/run_config.json) · [Historical import manifest](../../archive/manifests/source_import_manifest.md)
 
-Create and activate the virtual environment:
+Create and activate the virtual environment, then select the wheel index for your device. For CPU, use `https://download.pytorch.org/whl/cpu` in the first install command. The CUDA index shown below installs the build used for the saved GPU runs. [Official PyTorch wheel matrix](https://pytorch.org/get-started/previous-versions/#v280)
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 
-pip install --upgrade pip
-pip install -r requirements.txt
+python -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu128
+python -m pip install -r requirements.txt
 ```
 
 Verify the environment:
 ```bash
-python -c "import torch, torchvision; print('PyTorch:', torch.__version__, '| CUDA/MPS:', torch.cuda.is_available() or hasattr(torch.backends, 'mps'))"
+python -c "import torch, torchvision; print(torch.__version__, torchvision.__version__, 'CUDA available:', torch.cuda.is_available())"
 ```
 
 ---

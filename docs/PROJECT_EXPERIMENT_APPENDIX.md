@@ -169,6 +169,12 @@ Each row is a saved outcome or last checkpoint in an incomplete run. Comparison 
 | Random five-client healing | [seed42/iid](../results/cbsh_random_gpu/seed42/iid/comparison.csv) | direction_preserving_tcug_lambda_0_plus_random_healing_3_rounds | 75.21 | 0.20 | 2.56 | 74.95 |
 | Random five-client healing | [seed42/noniid](../results/cbsh_random_gpu/seed42/noniid/comparison.csv) | direction_preserving_tcug_lambda_0_plus_random_healing_3_rounds | 64.94 | 0.37 | 3.73 | 61.38 |
 
+### CBSH and matched random control
+
+CBSH and its matched control start from the same parameter-only subtraction checkpoint (λ = 0) for each partition and use clients C1–C9 as the eligible pool. The validation split takes 100 retained training images per CIFAR-10 class with seed 2026 and excludes all 1,000 images from the healing partitions. In each of rounds 51–53, CBSH selects five clients by descending score `Σ_c n(i,c) × (1 − recall_c)`, where `n(i,c)` is the count remaining on client `i` and recall is measured on the holdout before the round. Equal scores favor the smaller client ID. The control uses uniform sampling without replacement within each round with seed 42. Both arms run two local epochs and weight each selected client's update by its share of the selected training samples. The regular healing reference uses all nine clients and their full training partitions. [Implementation](../src/training/class_balanced_healing.py) · [Runner and commands](../scripts/README.md#matched-five-client-healing)
+
+Selection histories record the validation indices, remaining class counts, scores, selected clients and FedAvg weights. The saved CBSH and random configurations report PyTorch `2.8.0+cu128`. [CBSH configuration](../results/cbsh_gpu/20261116_193407/iid/run_config.json) · [Random-control configuration](../results/cbsh_random_gpu/seed42/iid/run_config.json)
+
 ### Continuation and healing round histories
 
 | Experiment | Run / partition | Logged rounds | Metadata |
